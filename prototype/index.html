@@ -3,16 +3,16 @@
 <title>Рейд чата</title>
 <meta name="claude:search" content="Играбельный прототип виджета для OBS: зрители стрима становятся пиксельными RPG-воинами. Команды в чате выбирают класс, запускают дуэли и бой с боссом, донаты лечат отряд или роняют метеорит. Пиксельная сцена с лесом или склепом, под ней чат и пульт стримера. Похоже на Stream Avatars, чат-игра, оверлей, idle RPG.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Pixelify+Sans:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Handjet:wght@600;700&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#12332f;--deep:#0b2321;--panel:#1b4640;--ink:#f8edd6;--soft:#b9cdbd;--hot:#f2553d;--gold:#f3c558}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
-h1,h2,button{font-family:"Pixelify Sans","Golos Text",sans-serif}
-h1{font-size:34px;line-height:1.05;margin:0}h2{font-size:22px;line-height:1.1;margin:0 0 10px}
+h1,h2,button{font-family:"Handjet","Golos Text",sans-serif}
+h1{font-size:44px;line-height:1.05;margin:0}h2{font-size:29px;line-height:1.1;margin:0 0 10px}
 p{margin:0}
-button,input{font-size:16px;min-height:44px;border:0;color:var(--ink)}
-button{background:var(--panel);padding:8px 14px;cursor:pointer;box-shadow:inset 0 -4px #0004;font-weight:500}
+button{font-size:21px}input{font-size:16px}button,input{min-height:44px;border:0;color:var(--ink)}
+button{background:var(--panel);padding:8px 14px;cursor:pointer;box-shadow:inset 0 -4px #0004;font-weight:600}
 button:active{transform:translateY(2px)}button[aria-pressed=true]{background:var(--ink);color:var(--deep)}
 button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -39,7 +39,7 @@ input{background:var(--ink);color:var(--deep);padding:8px 12px;width:100%}
 #cls button{flex:1 1 40%;text-align:left;display:flex;align-items:center;gap:10px}
 #cls canvas{width:36px;height:48px;flex:none}
 section+section h2,.sub{margin-top:20px}
-#bossBtn{background:var(--hot);color:#fff;font-size:20px;flex:1 1 100%;min-height:54px}
+#bossBtn{background:var(--hot);color:#fff;font-size:25px;flex:1 1 100%;min-height:54px}
 #top{margin:0;padding:0;list-style:none}#top li{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:6px 0;border-bottom:2px solid var(--panel)}
 .note{color:var(--soft);font-size:14px;margin-top:8px}
 </style>
@@ -174,7 +174,7 @@ function scene(k){const c=document.createElement('canvas');c.width=Math.ceil(W);
  else{r(0,0,W,H,'#24403d');for(let y=0;y<H;y+=10)for(let i=(y/10%2)*10;i<W;i+=20)r(i,y,10,10,'#2c4d49')}
  return c}
 function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1,ow=W;S=r.width<600?2.4:4;cv.width=r.width*d;cv.height=r.height*d;W=r.width/S;H=r.height/S;bg={};F.forEach(f=>{f.x*=W/ow;f.tx*=W/ow});if(boss&&boss.x>W-32)boss.x=W-32;g.setTransform(cv.width/W,0,0,cv.height/H,0,0)}
-function text(t,x,y,px,c,al='center'){g.font=`${px>16?700:600} ${px/S}px "${px>16?'Pixelify Sans':'Golos Text'}",sans-serif`;g.textAlign=al;g.lineJoin='round';g.lineWidth=(px>16?6:3.5)/S;g.strokeStyle='#0b1a18';g.strokeText(t,x,y);g.fillStyle=c;g.fillText(t,x,y)}
+function text(t,x,y,px,c,al='center'){g.font=`${px>16?700:600} ${(px>16?px*1.25:px)/S}px "${px>16?'Handjet':'Golos Text'}",sans-serif`;g.textAlign=al;g.lineJoin='round';g.lineWidth=(px>16?6:3.5)/S;g.strokeStyle='#0b1a18';g.strokeText(t,x,y);g.fillStyle=c;g.fillText(t,x,y)}
 const box=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
 function draw(){g.imageSmoothingEnabled=false;bg[loc]=bg[loc]||scene(loc);g.save();if(shake)g.translate(R(-1.5,1.5),R(-1.5,1.5));g.drawImage(bg[loc],0,0);
  if(loc==='over')text('Здесь картинка твоего стрима',W/2,H*.42,18,'#b9cdbd');
