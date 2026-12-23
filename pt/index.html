@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Chat Raid: jogo RPG para o chat da Twitch e OBS</title>
+<meta name="description" content="Overlay interativo para Twitch e OBS: seu público vira guerreiro de RPG, escolhe a classe no chat, duela e vence chefes ao vivo na sua live.">
+<link rel="canonical" href="https://itsdavid71.github.io/chat-raid/pt/">
+<link rel="alternate" hreflang="ru" href="https://itsdavid71.github.io/chat-raid/">
+<link rel="alternate" hreflang="en" href="https://itsdavid71.github.io/chat-raid/en/">
+<link rel="alternate" hreflang="es" href="https://itsdavid71.github.io/chat-raid/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://itsdavid71.github.io/chat-raid/pt/">
+<link rel="alternate" hreflang="de" href="https://itsdavid71.github.io/chat-raid/de/">
+<link rel="alternate" hreflang="x-default" href="https://itsdavid71.github.io/chat-raid/en/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" type="image/png" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<meta name="theme-color" content="#153f46">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chat Raid">
+<meta property="og:title" content="Chat Raid: jogo RPG para o chat da Twitch e OBS">
+<meta property="og:description" content="Overlay interativo para Twitch e OBS: seu público vira guerreiro de RPG, escolhe a classe no chat, duela e vence chefes ao vivo na sua live.">
+<meta property="og:url" content="https://itsdavid71.github.io/chat-raid/pt/">
+<meta property="og:image" content="https://itsdavid71.github.io/chat-raid/og/pt.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://itsdavid71.github.io/chat-raid/pt/#site","name":"Chat Raid","url":"https://itsdavid71.github.io/chat-raid/pt/","inLanguage":"pt-BR","description":"Overlay interativo para Twitch e OBS: seu público vira guerreiro de RPG, escolhe a classe no chat, duela e vence chefes ao vivo na sua live."},{"@type":"FAQPage","@id":"https://itsdavid71.github.io/chat-raid/pt/#faq","inLanguage":"pt-BR","mainEntity":[{"@type":"Question","name":"Já dá para instalar?","acceptedAnswer":{"@type":"Answer","text":"Ainda não. A demo desta página funciona, e quem tiver acesso antecipado será o primeiro a conectar o canal."}},{"@type":"Question","name":"Quais plataformas serão compatíveis?","acceptedAnswer":{"@type":"Answer","text":"Começamos pela Twitch. Depois planejamos Kick, YouTube e VK Video Live."}},{"@type":"Question","name":"Vai cobrir meu jogo?","acceptedAnswer":{"@type":"Answer","text":"Os lutadores ficam na faixa de baixo e o fundo é transparente. Ajuste tamanho e posição no OBS como em qualquer fonte."}},{"@type":"Question","name":"Meu FPS vai cair?","acceptedAnswer":{"@type":"Answer","text":"Os gráficos são leves e em 2D. Vamos medir a carga em vários computadores no teste fechado e publicar os resultados."}},{"@type":"Question","name":"Serve para canais pequenos?","acceptedAnswer":{"@type":"Answer","text":"Sim. A vida do chefe se adapta ao número de lutadores, então três espectadores já bastam."}},{"@type":"Question","name":"Como cancelo o Pro?","acceptedAnswer":{"@type":"Answer","text":"No seu painel, a qualquer momento. O canal volta para o Free e o progresso do público permanece."}}]}]}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Handjet:wght@600;700&display=swap">
+<style>
+:root{color-scheme:dark;--sky:#153f46;--soil:#432e26;--soil2:#5b4032;--crypt:#292431;--crypt2:#41384a;--lava:#6d1c1f;--ink:#fbf0d9;--soft:#dccbb2;--dark:#1a1218;--hot:#e8432c;--gold:#f3c558;--leaf:#93d25e}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--soil);color:var(--ink);font:17px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.btn,.logo{font-family:"Handjet","Golos Text",sans-serif}
+h1{font-size:clamp(48px,6.6vw,80px);line-height:.95;margin:0;text-wrap:balance}h2{font-size:clamp(40px,5vw,60px);line-height:.98;margin:0 0 14px;text-wrap:balance}h3{font-size:29px;line-height:1.15;margin:0 0 6px}
+p{margin:0;max-width:62ch}a{color:inherit}.lead{color:var(--soft);font-size:18px}
+button,.btn{font-size:21px}input,select{font-size:16px}button,.btn,input,select{min-height:46px;border:0;border-radius:0}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:9px 16px;color:var(--ink);background:var(--soil2);cursor:pointer;text-decoration:none;font-weight:600;box-shadow:inset 0 -4px #0005}
+button:active,.btn:active{transform:translateY(2px)}.hot{background:var(--hot);color:#fff;font-size:24px;min-height:54px;padding-inline:24px}
+[aria-pressed=true],[aria-selected=true]{background:var(--ink);color:var(--dark)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}canvas{image-rendering:pixelated}
+.wrap{max-width:1180px;margin:auto;padding-inline:max(16px,3vw)}
+.band{position:relative;padding-block:clamp(56px,8vw,100px);image-rendering:pixelated;background-size:256px}
+.edge{position:absolute;left:0;top:-31px;width:100%;height:32px;display:block;pointer-events:none}
+.row{display:flex;flex-wrap:wrap;gap:8px}.soil{background-color:var(--soil)}.crypt{background-color:var(--crypt)}.lava{background-color:var(--lava)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--sky)}.nav .wrap{display:flex;align-items:center;gap:22px;min-height:62px}
+.logo{font-size:30px;font-weight:700;text-decoration:none;margin-right:auto;white-space:nowrap}.nav a:not(.logo,.btn){text-decoration:none;padding:10px 0}.nav a:hover{color:var(--gold)}
+#lang{width:auto;flex:none;background:var(--soil2);color:var(--ink);padding:8px}
+@media(max-width:760px){.nav a:not(.logo,.btn){display:none}.nav .wrap{gap:10px}.nav .logo{font-size:26px}.nav .btn{padding-inline:12px}}@media(max-width:480px){.nav .btn{display:none}.tabs button{padding-inline:12px}}
+</style>
+<nav class="nav"><div class="wrap"><a class="logo" href="#demo">Chat Raid</a><a href="#classes">Classes</a><a href="#bosses">Chefes</a><a href="#price">Preços</a><a href="#faq">Perguntas</a><select id="lang" aria-label="Language" autocomplete="off"><option value="../">Русский</option><option value="../en/">English</option><option value="../es/">Español</option><option value="../pt/" selected>Português</option><option value="../de/">Deutsch</option></select><a class="btn" style="background:var(--hot);color:#fff" href="#start">Acesso antecipado</a></div></nav>
+<style>
+#demo{position:relative;height:clamp(690px,92vh,840px);background:var(--sky)}#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#demo .wrap{position:relative;padding-top:clamp(24px,5vh,56px)}#demo h1{max-width:13em;text-shadow:0 3px #0b2321}#demo .lead{margin:14px 0 20px;max-width:33em;color:var(--ink);text-shadow:0 1px 3px #0b2321}
+@media(max-width:640px){#demo{height:690px}}
+</style>
+<header id="demo"><canvas id="cv" role="img" aria-label="Lutadores do chat batalham em uma floresta pixelada"></canvas>
+<div class="wrap"><h1>Seu chat vai à batalha</h1><p class="lead">O público escolhe uma classe com um comando, corre na parte de baixo da tela, duela entre si e derrota chefes em equipe. Entra no OBS com um único link.</p><a class="btn hot" href="#start">Quero acesso antecipado</a></div></header>
+<style>
+#pult{background:#33231d;padding-block:18px 60px}#pult .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px}
+@media(max-width:820px){#pult .wrap{grid-template-columns:minmax(0,1fr)}}
+.tabs{margin-bottom:12px}.pane .row+.row,.pane form{margin-top:10px}.pane form{display:flex;gap:8px}#cmd{flex:1}#nick{flex:0 0 27%}
+input,select{background:var(--ink);color:var(--dark);padding:8px 12px;width:100%;font-family:inherit}
+#pult .cl{padding:6px 12px 8px 8px}.cl canvas{width:27px;height:36px}
+#log{height:166px;overflow-y:auto;background:#1f1512;padding:10px 12px;font-size:15px;line-height:1.45;overflow-wrap:anywhere}#log .sys{color:var(--gold)}
+.small{font-size:14px;color:var(--soft);margin-top:8px}
+</style>
+<section id="pult" aria-label="Controles da demo"><div class="wrap"><div>
+<div class="row tabs" role="tablist"><button role="tab" id="t1" aria-selected="true" aria-controls="p1">Sou espectador</button><button role="tab" id="t2" aria-selected="false" aria-controls="p2">Sou streamer</button><button id="pause" aria-pressed="false" style="margin-left:auto">Pausa</button></div>
+<div class="pane" id="p1" role="tabpanel" aria-labelledby="t1"><div class="row" id="cls"></div><form id="f"><input id="nick" maxlength="14" value="Você" aria-label="Seu nome"><input id="cmd" maxlength="80" placeholder="!duelo" autocomplete="off" aria-label="Comando de chat"><button style="flex:none">Enviar</button></form></div>
+<div class="pane" id="p2" role="tabpanel" aria-labelledby="t2" hidden><div class="row"><button id="bossBtn" style="background:var(--hot);color:#fff">Invocar chefe</button><button data-d="100">R$ 5: cura</button><button data-d="300">R$ 15: meteoro</button></div><div class="row" id="loc"></div></div>
+<p class="small">Esta é uma demo: a luta é real, os outros espectadores e as doações são simulados.</p>
+</div><div id="log" tabindex="0" aria-label="Chat da demo"></div></div></section>
+<style>
+#how .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,5vw,64px);align-items:center}@media(max-width:820px){#how .grid{grid-template-columns:minmax(0,1fr)}}
+.steps{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:20px}.steps li{padding-left:58px;position:relative}.steps b{position:absolute;left:0;top:0;width:42px;height:42px;background:var(--gold);color:var(--dark);display:grid;place-items:center;font:700 30px "Handjet",sans-serif;box-shadow:inset 0 -4px #0003}code{font:600 .78em "Golos Text",sans-serif;background:#0004;padding:2px 8px;white-space:nowrap}.steps p{color:var(--soft)}
+.obs{background:#23252b;box-shadow:10px 10px 0 #0004;font-size:14px}.obs header{padding:8px 12px;background:#31343c}.obs canvas{width:100%;display:block}.obs div{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px}.obs section{background:#1a1c21;padding:8px 10px}.obs section span{display:block;padding:4px 6px;color:#cfd3dc}.obs .on{background:#38527f;color:#fff}
+</style>
+<main>
+<section class="band soil" id="how"><div class="wrap grid"><div><h2>Funciona como qualquer fonte do OBS</h2><p class="lead">Nada para baixar: é uma página web com fundo transparente.</p>
+<ol class="steps"><li><b>1</b><h3>Conecte seu canal</h3><p>Entre com a sua plataforma e receba seu link pessoal.</p></li><li><b>2</b><h3>Cole o link no OBS</h3><p>Fontes, Navegador, campo URL. Tamanho 1920 × 1080.</p></li><li><b>3</b><h3>Digite no chat <code>!guerreiro</code></h3><p>O lutador aparece na hora. O público não precisa se cadastrar.</p></li></ol></div>
+<div class="obs" role="img" aria-label="Esquema do OBS: o widget fica sobre o jogo"><header>Programa de streaming</header><canvas id="obs" width="240" height="135"></canvas><div><section>Cenas<span class="on">Jogo</span><span>Intervalo</span></section><section>Fontes<span class="on">Chat Raid (navegador)</span><span>Captura de jogo</span></section></div></div></div></section>
+<style>
+#classes .box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);background:var(--ink);color:var(--dark);margin-top:26px}@media(max-width:700px){#classes .box{grid-template-columns:minmax(0,1fr)}}
+.show{background:#4c8a5b;display:grid;place-items:end center;padding:26px 0 0;min-height:290px;box-shadow:inset 0 -46px #2d6b3c}.show canvas{width:192px;height:256px;margin-bottom:18px}
+.info{padding:clamp(20px,3.5vw,40px)}.info h3{font-size:42px}.info .st{display:grid;grid-template-columns:88px 1fr;gap:10px;align-items:center;margin-top:10px}.st i{height:16px;background:#d9c8a9;display:block}.st i::before{content:"";display:block;height:100%;width:var(--v);background:var(--c);transition:width .25s}
+.info .btn,.info button{margin-top:22px}.pro8{margin-top:24px}.pro8 span{padding:6px 12px;background:#33231d}
+</style>
+<section class="band soil" id="classes" style="padding-top:0"><div class="wrap"><h2>Cada um joga do seu jeito</h2><p class="lead">Troque de classe com um comando. Suba de nível com duelos e chefes.</p>
+<div class="box"><div class="show"><canvas id="big" width="12" height="16"></canvas></div><div class="info"><div class="row" id="pickc"></div><div id="ci" aria-live="polite" style="margin-top:22px"></div><button class="hot" id="playc">Jogar com esta classe</button></div></div>
+<div class="pro8"><h3>O Pro terá mais oito</h3><div class="row"><span>Paladino</span><span>Necromante</span><span>Berserker</span><span>Druida</span><span>Ladino</span><span>Bardo</span><span>Monge</span><span>Engenheiro</span></div></div></div></section>
+<style>
+#bl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}@media(max-width:760px){#bl{grid-template-columns:minmax(0,1fr)}}
+.boss{background:var(--crypt2);padding:22px;display:flex;flex-direction:column;align-items:flex-start}.boss canvas{height:190px;align-self:center;margin-bottom:18px;filter:none}.boss p{color:var(--soft);margin-bottom:16px;flex:1}.boss button{background:var(--hot);color:#fff;width:100%}
+.ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,60px);margin-top:clamp(56px,8vw,96px)}@media(max-width:820px){.ev{grid-template-columns:minmax(0,1fr)}}
+.ev ul{list-style:none;margin:0;padding:0}.ev li{display:grid;grid-template-columns:100px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 0;border-bottom:4px solid var(--crypt2)}.ev li>b{font:700 36px "Handjet",sans-serif;color:var(--gold)}.ev li p{color:var(--soft)}@media(max-width:480px){.ev li{grid-template-columns:84px minmax(0,1fr)}.ev li button{grid-column:2;justify-self:start}}
+</style>
+<section class="band crypt" id="bosses"><div class="wrap"><h2>Um chefe que ninguém vence sozinho</h2><p class="lead">É invocado por um botão do streamer ou por uma doação. A vida depende do número de lutadores, e a live inteira vê quem deu o golpe final.</p><div id="bl"></div>
+<div class="ev"><div><h2>Doações mudam a batalha</h2><p class="lead">Não é só mais um alerta, é um evento que salva o time. Você define valores e efeitos.</p><p class="small">O dinheiro passa pelo seu serviço de doações. Não o recebemos nem cobramos comissão.</p></div>
+<ul><li><b>R$ 5</b><div><h3>Cura</h3><p>Revive os caídos e cura todos</p></div><button data-g="100">Ver</button></li><li><b>R$ 15</b><div><h3>Meteoro</h3><p>Tira 18% da vida do chefe</p></div><button data-g="300">Ver</button></li><li><b>R$ 25</b><div><h3>Invocar o chefe</h3><p>Um espectador inicia a raid</p></div><button data-g="500">Ver</button></li></ul></div></div></section>
+<style>
+#war .box{background:#1b1721;padding:clamp(18px,3vw,34px);margin-top:26px}#wr>div{display:grid;grid-template-columns:96px minmax(0,1fr) 112px;gap:14px;align-items:center;margin-top:12px}#wr b{font:700 28px "Handjet",sans-serif}#wr i{display:block;height:34px;background:#0006}#wr i::before{content:"";display:block;height:100%;width:var(--v);background:var(--c);box-shadow:inset 0 -8px #0003;transition:width .2s}#wr button{color:var(--dark);background:var(--c)}@media(max-width:480px){#wr>div{grid-template-columns:78px minmax(0,1fr) 92px;gap:10px}#wr button{padding-inline:8px}}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 48px;margin-top:clamp(40px,6vw,70px)}@media(max-width:640px){.feat{grid-template-columns:minmax(0,1fr)}}.feat p{color:var(--soft)}
+</style>
+<section class="band crypt" id="war" style="padding-top:0"><div class="wrap"><h2>Twitch contra Kick contra YouTube</h2><p class="lead">Faz live em várias plataformas ao mesmo tempo? Os chats disputam quem causa mais dano ao mesmo chefe. Ajude o seu lado:</p><div class="box"><div id="wr"></div><p class="small" id="wt" aria-live="polite">60 golpes para vencer.</p></div>
+<div class="feat"><div><h3>Sem spam de comandos</h3><p>Um comando para entrar ou desafiar alguém. Depois a luta segue sozinha.</p></div><div><h3>Tela sem bagunça</h3><p>Até 20 lutadores em cena, os demais esperam na fila.</p></div><div><h3>O progresso fica salvo</h3><p>Nível e vitórias continuam na próxima live, inclusive no plano grátis.</p></div><div><h3>Duelos com consentimento</h3><p>O rival aceita com um comando, então ninguém é importunado.</p></div></div></div></section>
+<style>
+.pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:22px;align-items:stretch}@media(max-width:700px){.pr{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--crypt2);padding:clamp(22px,3.5vw,38px);display:flex;flex-direction:column}.card.p{background:var(--gold);color:var(--dark)}.card h3{font-size:36px}.card strong{font:700 clamp(50px,6vw,72px)/1 "Handjet",sans-serif}.card ul{list-style:none;padding:0;margin:18px 0 26px;flex:1}.card li{padding:9px 0;border-bottom:2px solid #0003;display:flex;justify-content:space-between;gap:16px}.card li b{text-align:right}
+</style>
+<section class="band crypt" id="price" style="padding-top:0"><div class="wrap"><h2>Comece grátis, pague pela coleção</h2><div class="row" style="margin-top:20px"><button id="mo" aria-pressed="true">Mensal</button><button id="ye" aria-pressed="false">Anual, economize 30%</button></div>
+<div class="pr"><div class="card"><h3>Free</h3><strong>R$ 0</strong><span>para sempre</span><ul><li>Classes<b>4</b></li><li>Chefes<b>2</b></li><li>Cenários<b>1</b></li><li>Duelos e raids<b>sim</b></li><li>Progresso do público<b>sim</b></li><li>Logo do Chat Raid<b>visível</b></li></ul><a class="btn hot" href="#start">Começar grátis</a></div>
+<div class="card p"><h3>Pro</h3><strong id="pp">R$ 19,90</strong><span id="pn">por mês</span><ul><li>Classes<b>12</b></li><li>Chefes<b>todos e o seu</b></li><li>Cenários<b>todos</b></li><li>Eventos por doação<b>valores próprios</b></li><li>Batalha de plataformas<b>sim</b></li><li>Logo<b>removível</b></li></ul><a class="btn hot" href="#start">Quero o Pro</a></div></div>
+<p class="small">O widget está em preparação para o lançamento. Preços e planos são provisórios.</p></div></section>
+<style>
+#faq details{border-bottom:4px solid var(--crypt2)}#faq summary{cursor:pointer;padding:18px 0;font:600 26px/1.15 "Handjet","Golos Text",sans-serif}#faq summary::marker{color:var(--gold)}#faq details p{padding:0 0 20px 20px;color:var(--soft)}
+</style>
+<section class="band crypt" id="faq" style="padding-top:0"><div class="wrap"><h2>Perguntas frequentes</h2>
+<details open><summary>Já dá para instalar?</summary><p>Ainda não. A demo desta página funciona, e quem tiver acesso antecipado será o primeiro a conectar o canal.</p></details>
+<details><summary>Quais plataformas serão compatíveis?</summary><p>Começamos pela Twitch. Depois planejamos Kick, YouTube e VK Video Live.</p></details>
+<details><summary>Vai cobrir meu jogo?</summary><p>Os lutadores ficam na faixa de baixo e o fundo é transparente. Ajuste tamanho e posição no OBS como em qualquer fonte.</p></details>
+<details><summary>Meu FPS vai cair?</summary><p>Os gráficos são leves e em 2D. Vamos medir a carga em vários computadores no teste fechado e publicar os resultados.</p></details>
+<details><summary>Serve para canais pequenos?</summary><p>Sim. A vida do chefe se adapta ao número de lutadores, então três espectadores já bastam.</p></details>
+<details><summary>Como cancelo o Pro?</summary><p>No seu painel, a qualquer momento. O canal volta para o Free e o progresso do público permanece.</p></details></div></section>
+<style>
+#start .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:end}@media(max-width:760px){#start .wrap{grid-template-columns:minmax(0,1fr)}#fin{max-height:180px}}
+#sf{color-scheme:light}#start{padding-bottom:0;overflow-x:clip}#fin{height:clamp(170px,30vw,330px);display:block;margin:26px auto 0}#sf{background:var(--ink);color:var(--dark);padding:clamp(20px,3vw,34px);margin-bottom:clamp(48px,7vw,90px);display:grid;gap:14px}#sf label{font-weight:600;display:grid;gap:5px}#sf input,#sf select{background:#fff;box-shadow:inset 0 0 0 2px #cdb993}#sf .ch{display:flex;gap:10px;font-weight:400;font-size:15px;align-items:center}#sf .ch input{width:24px;min-height:24px;flex:none;box-shadow:none;accent-color:var(--hot)}
+@media(max-width:760px){#sf{order:2}}footer{background:#3d0f14;padding:22px 0}footer .wrap{display:flex;flex-wrap:wrap;gap:8px 26px;color:var(--soft);font-size:15px}
+</style>
+<section class="band lava" id="start"><div class="wrap"><div><h2>Lidere sua primeira raid antes de todos</h2><p class="lead">Procuramos streamers para um teste fechado. Canais pequenos são bem-vindos. Em troca de um feedback sincero, três meses de Pro.</p><canvas id="fin" aria-hidden="true"></canvas></div>
+<form id="sf"><label>Link do canal<input id="ch" required maxlength="120" placeholder="twitch.tv/canal"></label><label>Onde você mais faz live<select id="pl"><option>Twitch</option><option>VK Video Live</option><option>Kick</option><option>YouTube</option></select></label><label>Telegram para contato<input id="tg" required maxlength="60" placeholder="@nome"></label><label class="ch"><input type="checkbox" id="ok" required>Aceito o uso destes dados para receber uma resposta</label><button class="hot">Entrar no teste</button><p id="sr" role="status" style="font-weight:600"></p></form></div></section>
+</main>
+<footer><div class="wrap"><span>Chat Raid</span><a href="#demo">Demo</a><a href="#price">Preços</a><a href="#faq">Perguntas</a><span>Sem vínculo com Twitch, Kick, VK, YouTube ou OBS. Os nomes pertencem a seus donos.</span><a href="../" lang="ru">Русский</a><a href="../en/" lang="en">English</a><a href="../es/" lang="es">Español</a><a href="../de/" lang="de">Deutsch</a></div></footer>
+<script>{
+const ENDPOINT='',$=i=>document.getElementById(i);
+$('lang').onchange=e=>location.href=e.target.value;
+const R=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const base={k:'#1a1218',s:'#f0b98a',w:'#fff6e4',g:'#f3c558',t:'#6b4630',m:'#c9d3da',n:'#7f8d9b',h:'#f0b440',r:'#e23b35',o:'#ff9a3d'};
+const legs=[["..kttkttk...","..kttkttk...","..kkkkkkk..."],["..kttkttk...",".kttk.kttk..",".kkk...kkk.."]];
+const C={
+warrior:{n:'Guerreiro',cmd:'!guerreiro',d:'muita vida',hp:130,dmg:15,cd:1.1,melee:1,p:{a:'#d8432f',b:'#96283a',l:'#f47a4c'},
+ s:["...kkkkk....","..knmmmmk...",".knmmmmmmk..",".knmmmwmmk..",".knnkkkkkk..",".knnsskskk..","..kssssssk..","..kkkkkkk...",".kbaaaaalk..","kmkbaaaalkk.","knkbaaaalksk",".kkgggggggk.","..kbaaaaak.."],
+ w:["..k..",".kwk.",".kmk.",".kmk.",".kmk.",".kmk.","kgggk",".ktk.","..k.."]},
+mage:{n:'Mago',cmd:'!mago',d:'muito dano',hp:75,dmg:24,cd:1.7,shot:'#66d9ff',p:{a:'#3f6fd8',b:'#29408f',l:'#7db0ff'},
+ s:["......kk....",".....kalk...","....kaalk...","...kbaaalk..","..kggggggk..",".kbaaaaaalk.","kkkkkkkkkkkk","..kwssksk...","..kwwwwwk...","..kbwwwalk..",".kbaawaaalk.",".kbaaaaaask.",".kbaaaaaalk."],
+ robe:[".kbaaaaaalk.",".kbbaabaalk.",".kkkkkkkkkk."],
+ w:[".kkk.","kllak","klaak",".kkk.",".ktk.",".ktk.",".ktk.",".ktk.",".ktk.",".ktk.",".kkk."]},
+archer:{n:'Arqueiro',cmd:'!arqueiro',d:'tiros rápidos',hp:90,dmg:13,cd:.85,shot:'#fff6e4',p:{a:'#4fa24a',b:'#2d6b40',l:'#93d25e'},
+ s:["....kkkk....","...kaaalk...","..kbaaaalk..",".kbaakkkkk..",".kbakssksk..",".kbakssssk..","..kbkkkkk...","..kbaaalk...","rkkbaaaalk..","kgkbaaaask..","kgkttttttk..",".kkbaaaalk..","..kbaaaalk.."],
+ w:["kk...","kgk..",".wgk.",".w.gk",".w.gk",".w.gk",".wgk.","kgk..","kk..."]},
+healer:{n:'Curandeiro',cmd:'!curandeiro',d:'cura o time',hp:85,dmg:9,cd:1.4,shot:'#ffe58a',heal:20,p:{a:'#e8608a',b:'#cbb9a4',l:'#ff9db8'},
+ s:["...kkkkkk...","..khhhhhhk..",".khhhhhhhhk.",".khhhkkkkk..",".khhsskskk..",".khhssssk...",".khhkssk....","..kkwwwwk...",".kbwwaawwk..",".kbwaaaawsk.",".kbwwaawwwk.",".kbwwwwwwk..",".kbwwwwwwk.."],
+ robe:[".kbwwwwwwwk.",".kbwwbwwwwk.",".kkkkkkkkkk."],
+ w:["..k..",".kgk.","kgrgk",".kgk.",".kgk.",".ktk.",".ktk.",".ktk.",".kkk."]}};
+const bossDef=[
+{n:'Rei Slime',p:{a:'#58c14d',b:'#2c7a45',l:'#a9ec70'},m:["..............","........k...k.",".......kgk.kgk",".......kggkgrr",".......kgggggg",".......kkkkkkk",".....kkaaaaaaa","...kkaalllaaaa","..kaallwlaaaaa",".kaallwlaaaaaa",".kaallaaakkkaa","kaaalaaakwwkaa","kaaaaaaakwkkaa","kaaaaaaaakkkaa","kaaaaaaaaaaaaa","kbaaaaaakkkkkk","kbaaaaaaakrrrr","kbbaaaaaaakrrr","kbbbaaaaaaakkk","kbbbbbaaaaaaaa",".kbbbbbbbbbbbb","..kkkkkkkkkkkk"]},
+{n:'Guardião Chifrudo',p:{a:'#a8323a',b:'#661f38',l:'#dd5a42'},m:["kk............","kwk...........","kwwk..........",".kwwk..kkkkkkk",".kwwwkkaaaaaaa","..kwwkallaaaaa","...kkaallaaaaa","....kaakkkaaaa","....kakgokkaaa","....kaakkkkaaa","....kbaaaaaakk","....kbawkwkkkw",".kkkkbakrrrrrr","kallkkbkwkwkkk","kalaakkbbbbbbb","kaaaakmmmmmmmm","kbaaaknmmmggmm","kbaaakknmmggrr",".kbaak.knmmggg",".kbaakkbnnmmmm","kwkwkwkbbaaaaa",".k.k.kkbbaaaaa","......kbbaakkk",".....kbbbaak..",".....kkkkkkk.."]},
+{n:'Lich',p:{a:'#5a4b9a',b:'#33286a',l:'#8f7fe0'},m:["..........kkkk","........kkaaaa",".......kaalaaa","......kaalkkkk","......kaakkwww",".....kaakkwwww",".....kaakwkkww",".....kaakwkgkw",".....kaakwwkww","......kakkwwwk","......kaakwkwk","....kkkaakkkkk","..kkaaakaalgga",".kaaaaakbaaggg","kaallaakbbaaag","kaalaaakbbaaaa","kbakwwkkbbaaaa",".kkkwkwkbbbaaa","...kkkkkbbbaaa","......kbbbbaba","......kbbabbab",".....kbbkbbkbb",".....kkkkkkkkk"]}];
+function sprite(rows,p,mirror,flash){const w=mirror?rows[0].length*2:Math.max(...rows.map(r=>r.length)),c=document.createElement('canvas');c.width=w;c.height=rows.length;const x=c.getContext('2d'),q={...base,...p};
+ rows.forEach((r,y)=>{if(mirror)r=r+[...r].reverse().join('');[...r].forEach((ch,i)=>{if(ch!=='.'){x.fillStyle=flash?'#fff':q[ch]||'#f0f';x.fillRect(i,y,1,1)}})});return c}
+for(const k in C){const c=C[k];c.f=[0,1].map(i=>sprite([...c.s,...(c.robe||legs[i])],c.p));c.hit=sprite([...c.s,...(c.robe||legs[0])],c.p,0,1);c.wp=sprite(c.w,c.p)}
+for(const b of bossDef){b.img=sprite(b.m,b.p,1);b.hit=sprite(b.m,b.p,1,1)}
+$('cls').innerHTML=Object.values(C).map(c=>`<button class="cl" data-c="${c.cmd}"><canvas width="12" height="16"></canvas><span>${c.n}</span></button>`).join('');
+Object.values(C).forEach((c,i)=>$('cls').querySelectorAll('canvas')[i].getContext('2d').drawImage(c.f[0],0,0));
+
+const cv=$('cv'),g=cv.getContext('2d');let W=300,H=140,S=3,bg={};
+let F=[],boss=null,shots=[],fx=[],parts=[],T=0,shake=0,banner=null,meteor=null,loc='forest',pro=true,bots=true,paused=false,nextBot=2,nextDuel=5,bossN=0;
+const plats=['Twitch','Kick','YouTube'],pc={Twitch:'#c9a2ff',Kick:'#7dec6a',YouTube:'#ff9a94'};
+const names=['Bublik_88','gato_noturno','Pelmen','LisaPlay','vovo_gg','Vortex','Pudim','sova_tv','Trovão','mr_Tapok','Faísca','Barsik2000'];
+const talk=['cadê o chefe?','kkkk','quem me encara?','muito apelão','healer, acorda','gg','que widget é esse?','sou o próximo','de novo!','magos mandam'];
+const find=n=>F.find(f=>f.nick.toLowerCase()===n.toLowerCase());
+function say(n,t,p){const d=document.createElement('div');if(n){const b=document.createElement('b');b.textContent=n+': ';b.style.color=pc[p]||'#f3c558';d.append(b,t)}else{d.className='sys';d.textContent=t}
+ const l=$('log');l.append(d);while(l.children.length>60)l.firstChild.remove();l.scrollTop=l.scrollHeight}
+const pop=(x,y,t,c)=>fx.push({x,y,t,c,l:1});
+function burst(x,y,c,n=8){if(calm)return;for(let i=0;i<n;i++)parts.push({x,y,vx:R(-35,35),vy:R(-60,-10),c,l:R(.3,.8)})}
+const maxHp=f=>Math.round(C[f.cls].hp*(1+.08*(f.lvl-1)));
+function join(nick,cls,plat,lvl=1){let f=find(nick);
+ if(f){if(f.duel||boss)return say(0,`${nick}, troque de classe depois da luta`);f.cls=cls;f.hp=maxHp(f);burst(f.x,gy(f)-8,C[cls].p.l);return}
+ if(F.length>=20)return say(0,`${nick} está na fila: já há 20 lutadores`);
+ f={nick,cls,plat,lvl,xp:0,wins:0,x:R(14,W-14),y:R(0,16),dir:1,tx:R(14,W-14),wait:0,cd:R(0,1),atk:0,flash:0,dead:0,spot:Math.random(),dmg:0,drop:70};f.hp=maxHp(f);F.push(f);top()}
+const gy=f=>H-20+f.y;
+function xp(f,n){f.xp+=n;while(f.xp>=f.lvl*60){f.xp-=f.lvl*60;f.lvl++;f.hp=maxHp(f);pop(f.x,gy(f)-24,'Nível '+f.lvl,'#f3c558');burst(f.x,gy(f)-10,'#f3c558',12)}}
+function duel(a,b){if(boss)return say(0,'Raid em andamento: duelos depois do chefe');if(!a)return say(0,'Primeiro escolha uma classe, por exemplo !guerreiro');
+ const free=F.filter(f=>f!==a&&!f.duel&&!f.dead);b=b||pick(free);
+ if(!b||b===a)return say(0,'Nenhum rival livre');if(a.duel||b.duel||a.dead||b.dead)return say(0,'Um de vocês já está lutando ou caiu');
+ a.duel=b;b.duel=a;a.hp=maxHp(a);b.hp=maxHp(b);b.y=a.y;say(0,`Duelo: ${a.nick} contra ${b.nick}`)}
+function summon(){if(boss)return say(0,'O chefe já está aqui');if(!F.length)return say(0,'Não há quem lute');
+ const d=bossDef[bossN++%3],hp=Math.round(F.reduce((s,f)=>s+C[f.cls].dmg/C[f.cls].cd*(1+.08*f.lvl),0)*24);
+ F.forEach(f=>{f.duel=null;f.dead=0;f.hp=maxHp(f);f.dmg=0});boss={d,hp,max:hp,x:W+30,cd:3,n:0,flash:0,by:{}};
+ banner={t:d.n,s:'Chat inteiro, ao ataque!',l:2.6};say(0,`Surge o chefe: ${d.n}`);$('bossBtn').disabled=true}
+function endBoss(win,last){const b=boss;boss=null;shots=[];$('bossBtn').disabled=false;
+ if(win){burst(b.x,H-34,b.d.p.l,50);burst(b.x,H-30,'#f3c558',30);const best=[...F].sort((a,c)=>c.dmg-a.dmg)[0];
+  banner={t:'Vitória!',s:`Golpe final: ${last}`,l:4.5};say(0,`${b.d.n} derrotado. Golpe final: ${last}. Mais dano: ${best.nick} (${Math.round(best.dmg)})`);F.forEach(f=>xp(f,f===best?90:50))}
+ else{banner={t:'O time caiu',s:'O chefe venceu. Revanche!',l:4};say(0,'O chefe venceu o chat inteiro')}
+ F.forEach(f=>{f.dead=0;f.hp=maxHp(f);f.tx=R(14,W-14)});top()}
+function hurt(t,n,by){if(t===boss){boss.hp-=n;if(!by)boss.flash=.12;const k=by?by.plat:'Doação';boss.by[k]=(boss.by[k]||0)+n;if(by)by.dmg+=n;pop(boss.x+R(-14,14),H-50,n,'#fff6e4');if(boss.hp<=0)endBoss(true,by?by.nick:'meteoro');return}
+ if(!F.includes(t)||t.dead)return;t.hp-=n;t.flash=.1;pop(t.x,gy(t)-20,n,'#ff8a70');
+ if(t.hp<=0){t.hp=0;t.dead=boss?9:5;burst(t.x,gy(t)-8,'#c9d3da',12);
+  if(t.duel){const w=t.duel;w.duel=t.duel=null;w.wins++;w.hp=maxHp(w);xp(w,40);pop(w.x,gy(w)-30,'Vitória!','#f3c558');say(0,`${w.nick} vence ${t.nick}`);top()}
+  else if(boss&&F.every(f=>f.dead))endBoss(false)}}
+function donate(n){const who=pick(['Alma_nobre','Anônimo','Generoso']);say(who,`doou ${({100:'R$ 5',300:'R$ 15',500:'R$ 25'})[n]}`);
+ if(n===100){F.forEach(f=>{f.dead=0;const h=maxHp(f)-f.hp;f.hp=maxHp(f);if(h>0)pop(f.x,gy(f)-22,'+'+Math.round(h),'#8df07a');burst(f.x,gy(f)-6,'#8df07a',5)});banner={t:'Cura',s:`de ${who}`,l:2}}
+ if(n===300){meteor={x:W*.35,y:-20,l:1};banner={t:'Meteoro!',s:boss?`de ${who}`:'Sem chefe: o time ganha XP',l:2}}
+ if(n===500)summon()}
+function command(n,t,p){say(n,t,p);const m=t.trim().toLowerCase(),k=Object.keys(C).find(k=>C[k].cmd===m.split(/\s/)[0]);
+ if(k)return join(n,k,p);
+ if(m.startsWith('!duelo')){const q=t.trim().split(/\s+/)[1];const b=q&&find(q.replace(/^@/,''));if(q&&!b)return say(0,`Não está em cena: ${q}`);return duel(find(n),b)}
+ if(m==='!stats'){const f=find(n);return say(0,f?`${n}: ${C[f.cls].n}, nível ${f.lvl}, XP ${f.xp}/${f.lvl*60}, vitórias: ${f.wins}`:'Primeiro escolha uma classe, por exemplo !guerreiro')}
+ if(m==='!chefe')return say(0,'O streamer invoca o chefe com um botão');
+ if(m[0]==='!')say(0,'Comandos: !guerreiro !mago !arqueiro !curandeiro !duelo !stats')}
+function top(){}
+
+function step(dt){T+=dt;shake=Math.max(0,shake-dt);
+ if(bots){if((nextBot-=dt)<0){nextBot=R(1.6,4);const n=pick(names),f=find(n);if(!f&&F.length<11)command(n,pick(Object.values(C)).cmd,pick(plats));else say(n,pick(talk),f?f.plat:pick(plats))}
+  if(!boss&&(nextDuel-=dt)<0){nextDuel=R(8,13);const a=pick(F.filter(f=>!f.duel&&!f.dead&&names.includes(f.nick)));if(a){const b=pick(F.filter(f=>f!==a&&!f.duel&&!f.dead&&names.includes(f.nick)));if(b)command(a.nick,'!duelo @'+b.nick,a.plat)}}}
+ for(const f of [...F]){f.cd-=dt;f.atk=Math.max(0,f.atk-dt);f.flash-=dt;f.drop=Math.max(0,f.drop-dt*190);f.move=0;
+  if(f.dead){f.dead-=dt;if(f.dead<=0){f.dead=0;f.hp=maxHp(f);burst(f.x,gy(f)-8,'#fff6e4')}continue}
+  const c=C[f.cls],t=f.duel||boss;let gx;
+  if(t){const d=t===boss?1:Math.sign(t.x-f.x)||1;f.dir=d;
+   if(t===boss)gx=c.melee?Math.min(boss.x,W-32)-20-f.spot*14:W*(.08+f.spot*.5);else gx=Math.abs(t.x-f.x)>(c.melee?13:58)?t.x-d*12:f.x}
+  else{if(Math.abs(f.tx-f.x)<2){f.wait-=dt;if(f.wait<0){f.tx=R(12,W-12);f.wait=R(.5,3)}}gx=f.tx}
+  const dx=gx-f.x;if(Math.abs(dx)>1){f.x+=Math.sign(dx)*Math.min(Math.abs(dx),(t?48:18)*dt);f.move=1;if(!t)f.dir=Math.sign(dx)}
+  if(t&&f.cd<=0&&(t!==boss||boss.x<W-20)&&(c.melee?Math.abs(dx)<4&&Math.abs(t.x-f.x)<40:Math.abs(t.x-f.x)<62||t===boss&&Math.abs(dx)<4)){f.cd=c.cd*R(.85,1.15);f.atk=.25;
+   const n=Math.round(c.dmg*(1+.08*(f.lvl-1))*R(.8,1.25));
+   if(c.heal){const w=(f.duel?[f]:F.filter(a=>!a.dead)).sort((a,b)=>a.hp/maxHp(a)-b.hp/maxHp(b))[0];if(w.hp<maxHp(w)*.7){const h=f.duel?7:c.heal;w.hp=Math.min(maxHp(w),w.hp+h);pop(w.x,gy(w)-22,'+'+h,'#8df07a');burst(w.x,gy(w)-8,'#8df07a',4);if(!f.duel)continue}}
+   if(c.melee)hurt(t,n,f);else shots.push({x:f.x+f.dir*8,y:gy(f)-9,t,n,by:f,c:c.shot,k:f.cls})}}
+ if(boss){const b=boss;b.flash-=dt;if(b.x>W-32)b.x=Math.max(W-32,b.x-28*dt);else if((b.cd-=dt)<0){b.cd=1.7;b.n++;b.jump=.35;if(!calm)shake=.2;const a=F.filter(f=>!f.dead);
+   if(b.n%4===0){banner={t:'Golpe em todos!',s:'',l:1};a.forEach(f=>hurt(f,Math.round(R(16,28))))}else{const f=pick(a);if(f){burst(f.x,gy(f)-4,b.d.p.l,10);hurt(f,Math.round(R(38,62)))}}}if(boss)boss.jump=Math.max(0,(boss.jump||0)-dt)}
+ for(const s of shots){const ty=s.t===boss?H-34:gy(s.t)-9,dx=s.t.x-s.x,dy=ty-s.y,d=Math.hypot(dx,dy);if(d<6){s.x=1e9;burst(s.t.x,ty,s.c,4);hurt(s.t,s.n,s.by)}else{s.x+=dx/d*170*dt;s.y+=dy/d*170*dt}}
+ shots=shots.filter(s=>s.x<1e8&&(s.t===boss||F.includes(s.t)&&!s.t.dead));
+ if(meteor){const m=meteor,tx=boss?boss.x:W*.5;m.l-=dt*1.2;m.x=tx-Math.max(0,m.l)*90;m.y=H-30-Math.max(0,m.l)*110;if(!calm)parts.push({x:m.x,y:m.y,vx:R(-20,5),vy:R(-30,0),c:pick(['#ff9a3d','#f2553d','#f3c558']),l:.5});
+  if(m.l<=0){meteor=null;if(!calm)shake=.4;burst(tx,H-24,'#ff9a3d',40);if(boss)hurt(boss,Math.round(boss.max*.18));else F.forEach(f=>xp(f,15))}}
+ for(const p of parts){p.l-=dt;p.vy+=140*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}parts=parts.filter(p=>p.l>0);
+ for(const p of fx){p.l-=dt;p.y-=14*dt}fx=fx.filter(p=>p.l>0);if(banner&&(banner.l-=dt)<0)banner=null}
+
+function scene(k){const c=document.createElement('canvas');c.width=Math.ceil(W);c.height=Math.ceil(H);const x=c.getContext('2d'),r=(a,b,w,h,f)=>{x.fillStyle=f;x.fillRect(a|0,b|0,Math.ceil(w),Math.ceil(h))};let s=7;const n=()=>(s=s*16807%2147483647)/2147483647;const G=H-26;
+ const P={forest:[['#153f46','#1b5053','#256460','#3b7d69','#7da06a','#dcb56c'],'#fff0bd',['#56875f','#2f6552','#17443f'],['#2d6b3c','#93d25e','#4fa24a','#235736']],winter:[['#1a3558','#25486f','#366088','#527fa3','#86aac0','#d7dfe0'],'#fffdf0',['#7f9fb5','#4d718c','#2b4c68'],['#c3d6df','#ffffff','#e6f0f3','#9db8c6']],volcano:[['#2c1420','#451a25','#64222a','#8a302b','#b8472c','#ef7f35'],'#ffd98a',['#7a2f2c','#4e1f27','#2d141e'],['#3a2228','#f2703a','#57323a','#241419']]}[k];if(P){P[0].forEach((q,i)=>r(0,i*G/6,W,G/6+1,q));
+  x.fillStyle=P[1];for(let y=-15;y<=15;y++){const w=Math.sqrt(225-y*y)|0;x.fillRect((W*.7|0)-w,(G*(W>200?.3:.62)|0)+y,w*2,1)}
+  [[P[2][0],.36,14],[P[2][1],.26,20],[P[2][2],.12,28]].forEach(([q,h,w])=>{for(let i=-10;i<W+10;i+=w*.6){const t=G-110*h*1.6-n()*30,cx=i+n()*6;for(let y=t;y<G;y++){const z=((y-t)%14)/14*w*.32+(y-t)/(G-t)*w*.3;r(cx-z,y,z*2+1,1,q)}}});
+  r(0,G,W,H,P[3][0]);r(0,G,W,2,P[3][1]);r(0,G+16,W,H,'#4a3428');for(let i=0;i<W*1.2;i++)r(n()*W,G+2+n()*13,2,1,P[3][n()>.5?2:3]);for(let i=0;i<W/3;i++)r(n()*W,G+18+n()*8,3,2,'#6b4630')}
+ else if(k==='crypt'){r(0,0,W,H,'#2d2734');for(let y=0,j=0;y<G;y+=9,j++)for(let i=-(j%2)*9;i<W;i+=18)r(i,y,17,8,['#443a49','#4c4150','#3d3442'][n()*3|0]);
+  for(let i=W*.1;i<W;i+=W*.27){r(i,0,14,G,'#6a5b66');r(i,0,4,G,'#8a7a80');r(i+11,0,3,G,'#463a48');r(i-3,G-8,20,8,'#7b6a72');r(i-3,0,20,7,'#7b6a72');const t=i+W*.135;r(t,(G-48),3,12,'#6b4630');for(const [z,q] of [[22,'#ff9a3d18'],[14,'#ff9a3d28']])for(let y=-z;y<=z;y++){const w=Math.sqrt(z*z-y*y);r(t+1-w,(G-48)-4+y,w*2,1,q)}r(t-1,(G-48)-6,5,7,'#f2553d');r(t,(G-48)-5,3,5,'#f3c558')}
+  r(0,G,W,H,'#5b4d58');r(0,G,W,2,'#93838a');for(let i=0;i<W;i+=22){r(i,G+2,1,30,'#40353f')}r(0,G+13,W,1,'#40353f')}
+ else{r(0,0,W,H,'#24403d');for(let y=0;y<H;y+=10)for(let i=(y/10%2)*10;i<W;i+=20)r(i,y,10,10,'#2c4d49')}
+ return c}
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1,ow=W;S=r.width<600?2.4:4;cv.width=r.width*d;cv.height=r.height*d;W=r.width/S;H=r.height/S;bg={};F.forEach(f=>{f.x*=W/ow;f.tx*=W/ow});if(boss&&boss.x>W-32)boss.x=W-32;g.setTransform(cv.width/W,0,0,cv.height/H,0,0)}
+function text(t,x,y,px,c,al='center'){g.font=`${px>16?700:600} ${(px>16?px*1.25:px)/S}px "${px>16?'Handjet':'Golos Text'}",sans-serif`;g.textAlign=al;g.lineJoin='round';g.lineWidth=(px>16?6:3.5)/S;g.strokeStyle='#0b1a18';g.strokeText(t,x,y);g.fillStyle=c;g.fillText(t,x,y)}
+const box=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
+function draw(){g.imageSmoothingEnabled=false;bg[loc]=bg[loc]||scene(loc);g.save();if(shake)g.translate(R(-1.5,1.5),R(-1.5,1.5));g.drawImage(bg[loc],0,0);
+ if(loc==='over')text('Sua live fica aqui',W/2,(H-66),18,'#b9cdbd');
+ if(boss){const b=boss,i=b.flash>0?b.d.hit:b.d.img,w=i.width*1.7,h=i.height*1.7,sq=Math.sin(T*3)*1.2,y=H-10-(b.jump?Math.sin(b.jump/.35*Math.PI)*9:0);box(b.x-w*.4,H-12,w*.8,4,'#0005');g.drawImage(i,b.x-w/2,y-h-sq,w,h+sq)}
+ for(const f of [...F].sort((a,b)=>a.y-b.y)){const y=gy(f)-f.drop,c=C[f.cls];box(f.x-5,gy(f)-1,10,2,'#0005');
+  if(f.dead){box(f.x-4,y-9,8,9,'#8b949a');box(f.x-3,y-10,6,1,'#c9d3da');box(f.x-.5,y-8,1,5,'#40484c');box(f.x-2,y-7,4,1,'#40484c')}
+  else{const fr=f.move&&(T*8|0)%2,bob=f.move?fr:(T*2+f.spot*9|0)%2*.5;g.save();g.translate(f.x+f.dir*(f.atk?3:0),y);g.scale(f.dir,1);g.drawImage(f.flash>0?c.hit:c.f[fr?1:0],-6,-16-bob);g.translate(5,-4-bob);g.rotate(f.atk&&c.melee?1.3-f.atk*3:c.melee?.25:0);g.drawImage(c.wp,-2,-c.wp.height+2);g.restore();
+   const m=maxHp(f);if(f.hp<m||f.duel||boss){box(f.x-7,y-21,14,2.5,'#0b1a18');box(f.x-6.5,y-20.5,13*f.hp/m,1.5,f.hp/m>.35?'#8df07a':'#f2553d')}}
+  if(!boss||S>3||f.nick===$('nick').value)text(f.nick,f.x,y-(f.dead?12:23),13,f.nick===$('nick').value?'#f3c558':pc[f.plat]||'#fff')}
+ for(const s of shots){const z=s.k==='archer'?5:3;box(s.x-z/2,s.y-(z===5?.5:1.5),z,z===5?1:3,s.c)}
+ if(meteor){box(meteor.x-7,meteor.y-7,14,14,'#8a3b2c');box(meteor.x-5,meteor.y-9,10,18,'#f2553d');box(meteor.x-3,meteor.y-3,7,7,'#f3c558')}
+ for(const p of parts)box(p.x,p.y,1.5,1.5,p.c);for(const p of fx)text(p.t,p.x,p.y,15,p.c);g.restore();
+ if(boss){const w=Math.min(W-20,130),x=(W-w)/2;const Y=H-(S>3?98:100);text(boss.d.n,W/2,Y+10,20,'#f8edd6');box(x-1,Y+13,w+2,8,'#0b1a18');box(x,Y+14,w*Math.max(0,boss.hp/boss.max),6,'#f2553d');box(x,Y+14,w*Math.max(0,boss.hp/boss.max),2,'#ff9478');
+  const e=Object.entries(boss.by).sort((a,b)=>b[1]-a[1]);if(e.length){const s=e.reduce((a,b)=>a+b[1],0);e.forEach(([k,v],i)=>text(`${k} ${Math.round(v/s*100)}%`,x+w*(i+.5)/e.length,Y+28,13,pc[k]||'#f3c558'))}}
+ if(banner){text(banner.t,W/2,(H-66),34,'#f3c558');if(banner.s)text(banner.s,W/2,(H-66)+10,15,'#f8edd6')}
+ if(!pro)text('feito com Chat Raid',W-4,boss?H-3:9,13,'#f8edd6','right')}
+
+let last=0,vis=true;function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;if(vis){if(!paused)step(dt);draw()}requestAnimationFrame(loop)}
+const io=new IntersectionObserver(e=>vis=e[0].isIntersecting);io.observe($('demo'));
+const me=()=>$('nick').value.trim().slice(0,14)||'Você',all=(q,f)=>document.querySelectorAll(q).forEach(f),press=(b,v)=>b.setAttribute('aria-pressed',v);
+const wake=()=>{paused=false;press($('pause'),false)};
+$('pause').onclick=()=>{paused=!paused;press($('pause'),paused)};
+const tab=n=>{for(const i of[1,2]){$('t'+i).setAttribute('aria-selected',i===n);$('p'+i).hidden=i!==n}};$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);
+all('#cls [data-c]',b=>b.onclick=()=>{wake();command(me(),b.dataset.c,'Twitch')});
+$('f').onsubmit=e=>{e.preventDefault();wake();command(me(),$('cmd').value.trim()||'!duelo','Twitch');$('cmd').value=''};
+all('[data-d]',b=>b.onclick=()=>{wake();donate(+b.dataset.d)});$('bossBtn').onclick=()=>{wake();summon()};
+const go=()=>{wake();tab(2);$('cv').scrollIntoView({block:'end'})};
+all('[data-g]',b=>b.onclick=()=>{go();const n=+b.dataset.g;if(n===300&&!boss)summon();setTimeout(()=>donate(n),n===300?1800:700)});
+const L={forest:'Floresta',winter:'Montanha',volcano:'Vulcão',crypt:'Cripta'};$('loc').innerHTML=Object.entries(L).map(([k,n])=>`<button data-l="${k}">${n}</button>`).join('');
+const lu=()=>all('[data-l]',b=>press(b,b.dataset.l===loc));all('[data-l]',b=>b.onclick=()=>{loc=b.dataset.l;lu()});lu();
+const ds={warrior:'Fica na linha de frente e aguenta os golpes. A melhor escolha para o primeiro duelo.',mage:'Ataca pouco, mas forte. Letal de longe, frágil de perto.',archer:'Atira mais rápido que todos e mantém distância.',healer:'Cura quem está mais ferido. Sem ele, não dá para aguentar uma raid longa.'};let cc='warrior';
+const ks=Object.keys(C);$('pickc').innerHTML=ks.map(k=>`<button data-k="${k}" style="color:inherit;background:#e6d6b8">${C[k].n}</button>`).join('');
+function cu(){const c=C[cc],x=$('big').getContext('2d');x.clearRect(0,0,12,16);x.drawImage(c.f[0],0,0);all('[data-k]',b=>{const on=b.dataset.k===cc;press(b,on);b.style.background=on?'#1a1218':'#e6d6b8';b.style.color=on?'#fbf0d9':'#1a1218'});
+ $('ci').innerHTML=`<h3>${c.n}</h3><p>${ds[cc]}</p>`+[['Vida',c.hp/130,'#c9382b'],['Dano',c.dmg/24,'#d98a1f'],['Velocidade',.85/c.cd,'#3f8a47'],['Cura',c.heal?1:0,'#c94f7c']].map(([n,v,q])=>`<div class="st"><span>${n}</span><i style="--v:${v*100}%;--c:${q}"></i></div>`).join('')}
+all('[data-k]',b=>b.onclick=()=>{cc=b.dataset.k;cu()});cu();
+$('playc').onclick=()=>{go();tab(1);setTimeout(()=>command(me(),C[cc].cmd,'Twitch'),500)};
+const bt=['Mole, alegre e muito resistente. Ótimo para a primeira raid. Incluído no Free.','A cada quatro golpes, um atinge o time inteiro. Incluído no Free.','Senhor da cripta. Visita canais com Pro.'];
+bossDef.forEach((b,i)=>{const d=document.createElement('div');d.className='boss';d.innerHTML=`<h3>${b.n}</h3><p>${bt[i]}</p><button>Desafiar o chefe</button>`;const c=document.createElement('canvas');c.width=b.img.width;c.height=b.img.height;c.getContext('2d').drawImage(b.img,0,0);d.prepend(c);d.querySelector('button').onclick=()=>{go();boss=null;shots=[];bossN=i;if(i===2){loc='crypt';lu()}summon()};$('bl').append(d)});
+{const b=bossDef[1].img,c=$('fin');c.width=b.width;c.height=b.height;c.getContext('2d').drawImage(b,0,0)}
+const wc=[12,10,9];$('wr').innerHTML=plats.map((p,i)=>`<div style="--c:${pc[p]}"><b style="color:${pc[p]}">${p}</b><i></i><button data-w="${i}" aria-label="Golpear por ${p}">Golpear</button></div>`).join('');let wd=false;
+function wu(){const m=60;all('#wr i',(e,i)=>e.style.setProperty('--v',Math.min(100,wc[i]/30*100)+'%'));const s=wc[0]+wc[1]+wc[2],l=m-s;if(l<=0){wd=true;const w=plats[wc.indexOf(Math.max(...wc))];$('wt').textContent=`Chefe derrotado. Mais dano: ${w}. Toque de novo para recomeçar.`}else $('wt').textContent=`Golpes para vencer: ${l}`}
+all('[data-w]',b=>b.onclick=()=>{if(wd){wd=false;wc.splice(0,3,0,0,0)}else{wc[b.dataset.w]=Math.min(30,wc[b.dataset.w]+2);const o=Math.random()*3|0;if(wc[o]<30)wc[o]++}wu()});wu();
+const pu=y=>{press($('mo'),!y);press($('ye'),y);$('pp').textContent=y?'R$ 167':'R$ 19,90';$('pn').textContent=y?'por ano, cerca de R$ 13,92 por mês':'por mês'};$('mo').onclick=()=>pu(false);$('ye').onclick=()=>pu(true);
+{const x=$('obs').getContext('2d'),r=(a,b,w,h,c)=>{x.fillStyle=c;x.fillRect(a,b,w,h)};r(0,0,240,135,'#5fb0c9');r(0,40,240,95,'#8accd6');for(let i=0;i<240;i+=30)r(i,58-(i*7%26),24,90,'#5a8fa6');for(let i=-10;i<240;i+=44)r(i,78-(i*5%17),34,70,'#3f6d86');r(0,104,240,31,'#c98f4e');r(0,104,240,3,'#efc070');[[40,84],[110,70],[176,82]].forEach(([a,b])=>{r(a,b,38,7,'#c98f4e');r(a,b,38,2,'#efc070')});for(let i=0;i<5;i++)r(116+i*6,60,4,5,'#f3c558');r(8,8,52,6,'#0006');r(8,8,38,6,'#e8432c');r(200,8,32,8,'#0006');
+ ks.concat(ks.slice(0,3)).forEach((k,i)=>x.drawImage(C[k].f[i%2],14+i*21,117,12,16));const b=bossDef[0].img;x.drawImage(b,178,133-b.height*1.6,b.width*1.6,b.height*1.6)}
+function tile(f){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');let s=11;const n=()=>(s=s*16807%2147483647)/2147483647;f((a,b,w,h,q)=>{x.fillStyle=q;x.fillRect(a|0,b|0,w,h)},n);return`url(${c.toDataURL()})`}
+const T1=tile((r,n)=>{for(let i=0;i<26;i++)r(n()*62,n()*62,2,1,n()>.5?'#4b352b':'#3b2821');for(let i=0;i<3;i++){const a=n()*54,b=n()*56;r(a,b,6,4,'#4f3a30');r(a+1,b,4,1,'#5a4337')}}),T2=tile((r,n)=>{for(let y=0;y<4;y++)for(let i=-1;i<2;i++)r(i*32+(y%2)*16+1,y*16+1,30,14,n()>.5?'#2d2836':'#2b2633')}),T3=tile((r,n)=>{for(let i=0;i<14;i++){const a=n()*56,b=n()*62;r(a,b,3+n()*8|0,1,n()>.6?'#8a2a22':'#611719')}});
+all('.soil',e=>e.style.backgroundImage=T1);all('.crypt',e=>e.style.backgroundImage=T2);all('.lava',e=>e.style.backgroundImage=T3);
+for(const[i,c]of[['how','#432e26'],['bosses','#292431'],['start','#6d1c1f']]){let q='';for(let x=0;x<3000;x+=16){const h=8*(1+(Math.random()*4|0));q+=`<rect x="${x}" y="${32-h}" width="17" height="${h}" fill="${c}"/>`}$(i).insertAdjacentHTML('afterbegin',`<svg class="edge" aria-hidden="true" shape-rendering="crispEdges">${q}</svg>`)}
+$('sf').onsubmit=async e=>{e.preventDefault();const o=$('sr');if(!ENDPOINT){o.textContent='Não enviado: o formulário ainda não está conectado a um servidor.';return}o.textContent='Enviando...';try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({channel:$('ch').value,platform:$('pl').value,telegram:$('tg').value})});if(!r.ok)throw 0;$('sf').reset();o.textContent='Pronto! Vamos avisar no Telegram quando o teste abrir.'}catch{o.textContent='Não foi possível enviar. Tente de novo em um minuto.'}};
+const ro=new ResizeObserver(size);ro.observe($('demo'));size();
+const keep=['nick','cmd','ch','pl','tg'],hot=window.claude?.hot;hot?.snapshot?.(()=>Object.fromEntries(keep.map(k=>[k,$(k).value])));
+function start(d){keep.forEach(k=>{if(d?.[k])$(k).value=d[k]});names.slice(0,8).forEach((n,i)=>join(n,ks[i%4],plats[i%3],1+i%3));F.forEach(f=>f.drop=0);say(0,'Escolha uma classe e seu lutador entra em cena');bossN=1;summon();boss.x=W-32;banner=null;if(calm){paused=true;press($('pause'),true)}requestAnimationFrame(loop)}
+hot?.ready?hot.ready(start):start(hot?.data);
+}</script>
+</body></html>

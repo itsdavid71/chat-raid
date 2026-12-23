@@ -1,0 +1,222 @@
+Русский|English|Español|Português|Deutsch
+Рейд чата: игра с чатом на стриме, виджет для OBS|Chat Raid: Twitch chat RPG game and OBS overlay|Chat Raid: juego RPG para el chat de Twitch y OBS|Chat Raid: jogo RPG para o chat da Twitch e OBS|Chat Raid: RPG-Chatspiel für Twitch und OBS
+Интерактивный виджет для Twitch и OBS: зрители становятся RPG-воинами, выбирают класс командой в чате, дерутся на дуэлях и бьют боссов прямо на стриме.|Interactive stream overlay for Twitch and OBS: your viewers become pixel RPG fighters, pick a class in chat, duel each other and beat bosses live.|Overlay interactivo para Twitch y OBS: tus espectadores se vuelven guerreros RPG, eligen clase en el chat, se baten en duelo y vencen jefes en directo.|Overlay interativo para Twitch e OBS: seu público vira guerreiro de RPG, escolhe a classe no chat, duela e vence chefes ao vivo na sua live.|Interaktives Overlay für Twitch und OBS: Zuschauer werden zu RPG-Kämpfern, wählen im Chat ihre Klasse, duellieren sich und besiegen live Bosse.
+Рейд чата|Chat Raid|Chat Raid|Chat Raid|Chat Raid
+Классы|Classes|Clases|Classes|Klassen
+Боссы|Bosses|Jefes|Chefes|Bosse
+Цены|Pricing|Precios|Preços|Preise
+Вопросы|FAQ|Preguntas|Perguntas|Fragen
+Ранний доступ|Early access|Acceso anticipado|Acesso antecipado|Früher Zugang
+Бойцы зрителей сражаются в пиксельном лесу|Viewers’ fighters battling in a pixel forest|Los luchadores del chat combaten en un bosque pixelado|Lutadores do chat batalham em uma floresta pixelada|Kämpfer der Zuschauer in einem Pixelwald
+Твой чат выходит на бой|Your chat goes to battle|Tu chat entra en batalla|Seu chat vai à batalha|Dein Chat zieht in den Kampf
+Зрители выбирают класс командой в чате, бегают внизу экрана, дерутся друг с другом и вместе бьют боссов. Виджет вставляется в OBS одной ссылкой.|Viewers pick a class with a chat command, run along the bottom of the screen, duel each other and take down bosses together. Add it to OBS with a single link.|Los espectadores eligen clase con un comando, corren por la parte inferior de la pantalla, se baten en duelo y derrotan jefes juntos. Se añade a OBS con un solo enlace.|O público escolhe uma classe com um comando, corre na parte de baixo da tela, duela entre si e derrota chefes em equipe. Entra no OBS com um único link.|Zuschauer wählen per Chatbefehl eine Klasse, laufen unten über den Bildschirm, duellieren sich und besiegen gemeinsam Bosse. Ein Link genügt für OBS.
+Получить ранний доступ|Get early access|Quiero acceso anticipado|Quero acesso antecipado|Frühen Zugang sichern
+Управление демо|Demo controls|Controles de la demo|Controles da demo|Demo-Steuerung
+Я зритель|I’m a viewer|Soy espectador|Sou espectador|Ich schaue zu
+Я стример|I’m the streamer|Soy streamer|Sou streamer|Ich streame
+Пауза|Pause|Pausa|Pausa|Pause
+Ты|You|Tú|Você|Du
+Твой ник|Your name|Tu nombre|Seu nome|Dein Name
+!дуэль|!duel|!duelo|!duelo|!duell
+Команда в чат|Chat command|Comando de chat|Comando de chat|Chatbefehl
+В чат|Send|Enviar|Enviar|Senden
+Призвать босса|Summon a boss|Invocar jefe|Invocar chefe|Boss beschwören
+100 ₽: лечение|$1: heal|$1: curación|R$ 5: cura|1 €: Heilung
+300 ₽: метеорит|$3: meteor|$3: meteorito|R$ 15: meteoro|3 €: Meteor
+Это демо: бой настоящий, а остальные зрители и донаты сымитированы.|This is a demo: the fight is real, the other viewers and donations are simulated.|Es una demo: el combate es real, los demás espectadores y las donaciones son simulados.|Esta é uma demo: a luta é real, os outros espectadores e as doações são simulados.|Das ist eine Demo: Der Kampf ist echt, die anderen Zuschauer und Spenden sind simuliert.
+Чат демо|Demo chat|Chat de la demo|Chat da demo|Demo-Chat
+Ставится как обычный источник в OBS|Set up like any other OBS source|Se instala como cualquier fuente de OBS|Funciona como qualquer fonte do OBS|Einrichten wie jede andere OBS-Quelle
+Ничего скачивать не нужно: это веб-страница с прозрачным фоном.|Nothing to download: it’s a web page with a transparent background.|No hay que descargar nada: es una página web con fondo transparente.|Nada para baixar: é uma página web com fundo transparente.|Kein Download nötig: Es ist eine Webseite mit transparentem Hintergrund.
+Подключи канал|Connect your channel|Conecta tu canal|Conecte seu canal|Kanal verbinden
+Войди через свою площадку и получи личную ссылку на виджет.|Sign in with your platform and get your personal widget link.|Inicia sesión con tu plataforma y recibe tu enlace personal.|Entre com a sua plataforma e receba seu link pessoal.|Melde dich über deine Plattform an und erhalte deinen persönlichen Link.
+Вставь ссылку в OBS|Paste the link into OBS|Pega el enlace en OBS|Cole o link no OBS|Link in OBS einfügen
+Источники, «Браузер», поле URL. Размер 1920 × 1080.|Sources, Browser, URL field. Size 1920 × 1080.|Fuentes, Navegador, campo URL. Tamaño 1920 × 1080.|Fontes, Navegador, campo URL. Tamanho 1920 × 1080.|Quellen, Browser, Feld URL. Größe 1920 × 1080.
+Напиши в чат|Type in chat|Escribe en el chat|Digite no chat|Schreib in den Chat
+Боец появляется на экране сразу, регистрация зрителю не нужна.|The fighter appears right away. Viewers don’t need to sign up.|El luchador aparece al instante. El espectador no necesita registrarse.|O lutador aparece na hora. O público não precisa se cadastrar.|Der Kämpfer erscheint sofort. Zuschauer brauchen kein Konto.
+Схема окна OBS: виджет лежит поверх картинки игры|Diagram of OBS: the widget sits on top of the game|Esquema de OBS: el widget está encima del juego|Esquema do OBS: o widget fica sobre o jogo|Schema von OBS: Das Widget liegt über dem Spiel
+Программа для стрима|Streaming software|Programa de streaming|Programa de streaming|Streaming-Programm
+Сцены|Scenes|Escenas|Cenas|Szenen
+Игра|Game|Juego|Jogo|Spiel
+Перерыв|Break|Descanso|Intervalo|Pause
+Источники|Sources|Fuentes|Fontes|Quellen
+Рейд чата (браузер)|Chat Raid (browser)|Chat Raid (navegador)|Chat Raid (navegador)|Chat Raid (Browser)
+Захват игры|Game capture|Captura de juego|Captura de jogo|Spielaufnahme
+Каждый зритель играет по-своему|Every viewer plays their own way|Cada espectador juega a su manera|Cada um joga do seu jeito|Jeder spielt auf seine Art
+Класс меняется одной командой. Уровень растёт за дуэли и боссов.|Switch class with one command. Level up through duels and bosses.|Cambia de clase con un comando. Sube de nivel con duelos y jefes.|Troque de classe com um comando. Suba de nível com duelos e chefes.|Klassenwechsel per Befehl. Duelle und Bosse bringen Level.
+Сыграть за него|Play this class|Jugar con esta clase|Jogar com esta classe|Diese Klasse spielen
+В Pro добавятся ещё восемь|Pro will add eight more|Pro añadirá ocho más|O Pro terá mais oito|Pro bringt acht weitere
+Паладин|Paladin|Paladín|Paladino|Paladin
+Некромант|Necromancer|Nigromante|Necromante|Nekromant
+Берсерк|Berserker|Berserker|Berserker|Berserker
+Друид|Druid|Druida|Druida|Druide
+Разбойник|Rogue|Pícaro|Ladino|Schurke
+Бард|Bard|Bardo|Bardo|Barde
+Монах|Monk|Monje|Monge|Mönch
+Инженер|Engineer|Ingeniero|Engenheiro|Ingenieur
+Босс, которого не убить в одиночку|A boss no one can beat alone|Un jefe que nadie vence en solitario|Um chefe que ninguém vence sozinho|Ein Boss, den keiner allein schafft
+Стример призывает его кнопкой или донатом. Здоровье зависит от числа бойцов, а ник того, кто нанёс последний удар, видит весь стрим.|Summoned by the streamer’s button or a donation. Its health scales with the number of fighters, and the whole stream sees who landed the final hit.|Se invoca con un botón del streamer o una donación. Su vida depende del número de luchadores y todo el stream ve quién dio el golpe final.|É invocado por um botão do streamer ou por uma doação. A vida depende do número de lutadores, e a live inteira vê quem deu o golpe final.|Beschworen per Knopf oder Spende. Seine Lebenspunkte richten sich nach der Zahl der Kämpfer, und der ganze Stream sieht, wer den letzten Treffer landet.
+Донат меняет ход боя|Donations turn the tide|Las donaciones cambian el combate|Doações mudam a batalha|Spenden wenden den Kampf
+Зритель видит не просто всплывашку, а событие, которое спасает отряд. Суммы и эффекты настраиваешь ты.|Not just another pop-up, but an event that saves the squad. You choose the amounts and effects.|No es otra alerta más, sino un evento que salva al equipo. Tú eliges importes y efectos.|Não é só mais um alerta, é um evento que salva o time. Você define valores e efeitos.|Nicht bloß ein Pop-up, sondern ein Ereignis, das die Truppe rettet. Beträge und Effekte bestimmst du.
+Деньги идут через твой донат-сервис. Мы их не принимаем и комиссию не берём.|Money goes through your own donation service. We never handle it and take no cut.|El dinero pasa por tu servicio de donaciones. No lo gestionamos ni cobramos comisión.|O dinheiro passa pelo seu serviço de doações. Não o recebemos nem cobramos comissão.|Das Geld läuft über deinen Spendendienst. Wir nehmen es nicht an und verlangen keine Provision.
+Лечение|Healing|Curación|Cura|Heilung
+Поднимает павших и лечит всех|Revives the fallen and heals everyone|Revive a los caídos y cura a todos|Revive os caídos e cura todos|Belebt Gefallene und heilt alle
+Показать|Show me|Ver|Ver|Zeigen
+Метеорит|Meteor|Meteorito|Meteoro|Meteor
+Снимает боссу 18% здоровья|Takes 18% of the boss’s health|Quita al jefe el 18% de vida|Tira 18% da vida do chefe|Kostet den Boss 18 % Leben
+Призыв босса|Boss summon|Invocar al jefe|Invocar o chefe|Boss-Ruf
+Зритель сам начинает рейд|A viewer starts the raid|Un espectador inicia la raid|Um espectador inicia a raid|Ein Zuschauer startet den Raid
+Twitch против Kick против VK|Twitch vs Kick vs YouTube|Twitch contra Kick contra YouTube|Twitch contra Kick contra YouTube|Twitch gegen Kick gegen YouTube
+Ведёшь стрим сразу на нескольких площадках? Их чаты соревнуются за урон по одному боссу. Помоги своим:|Streaming to several platforms at once? Their chats compete for damage on the same boss. Help your side:|¿Transmites en varias plataformas a la vez? Sus chats compiten por el daño al mismo jefe. Ayuda a los tuyos:|Faz live em várias plataformas ao mesmo tempo? Os chats disputam quem causa mais dano ao mesmo chefe. Ajude o seu lado:|Du streamst auf mehreren Plattformen zugleich? Ihre Chats wetteifern um den Schaden am selben Boss. Hilf deiner Seite:
+До победы 60 ударов.|60 hits to victory.|60 golpes para ganar.|60 golpes para vencer.|60 Treffer bis zum Sieg.
+Чат не тонет в командах|No command spam|Sin spam de comandos|Sem spam de comandos|Kein Befehls-Spam
+Команда нужна, чтобы войти или бросить вызов. Дальше бой идёт сам.|One command to join or challenge someone. The fight then runs by itself.|Un comando para entrar o retar a alguien. Después el combate sigue solo.|Um comando para entrar ou desafiar alguém. Depois a luta segue sozinha.|Ein Befehl zum Beitreten oder Herausfordern. Danach läuft der Kampf von selbst.
+Экран не перегружен|No clutter|Pantalla despejada|Tela sem bagunça|Kein Gedränge
+На сцене до 20 бойцов, остальные ждут в очереди.|Up to 20 fighters on stage, the rest wait in line.|Hasta 20 luchadores en escena, el resto espera en cola.|Até 20 lutadores em cena, os demais esperam na fila.|Bis zu 20 Kämpfer auf der Bühne, der Rest wartet in der Schlange.
+Прогресс сохраняется|Progress is saved|El progreso se guarda|O progresso fica salvo|Fortschritt bleibt
+Уровень и победы ждут зрителя на следующем стриме, в том числе в бесплатной версии.|Levels and wins carry over to the next stream, on the free plan too.|El nivel y las victorias siguen en el próximo stream, también en el plan gratis.|Nível e vitórias continuam na próxima live, inclusive no plano grátis.|Level und Siege bleiben bis zum nächsten Stream, auch in der Gratisversion.
+Дуэль по согласию|Duels by consent|Duelos con permiso|Duelos com consentimento|Duelle nur mit Zustimmung
+Соперник принимает вызов командой, поэтому никого нельзя донимать.|The opponent accepts with a command, so nobody gets pestered.|El rival acepta con un comando, así nadie molesta a nadie.|O rival aceita com um comando, então ninguém é importunado.|Der Gegner nimmt per Befehl an, so wird niemand belästigt.
+Начни бесплатно, плати за коллекцию|Start free, pay for the collection|Empieza gratis, paga por la colección|Comece grátis, pague pela coleção|Gratis starten, für die Sammlung zahlen
+Помесячно|Monthly|Mensual|Mensal|Monatlich
+За год, выгода 30%|Yearly, save 30%|Anual, ahorra 30%|Anual, economize 30%|Jährlich, 30 % sparen
+без срока|forever|para siempre|para sempre|unbegrenzt
+Локации|Locations|Escenarios|Cenários|Schauplätze
+Дуэли и рейды|Duels and raids|Duelos y raids|Duelos e raids|Duelle und Raids
+да|yes|sí|sim|ja
+Прогресс зрителей|Viewer progress|Progreso del público|Progresso do público|Zuschauer-Fortschritt
+Логотип «Рейд чата»|Chat Raid logo|Logo de Chat Raid|Logo do Chat Raid|Chat-Raid-Logo
+есть|shown|visible|visível|sichtbar
+Начать бесплатно|Start free|Empezar gratis|Começar grátis|Gratis starten
+в месяц|per month|al mes|por mês|pro Monat
+все и свой|all + your own|todos y el tuyo|todos e o seu|alle + eigener
+все|all|todos|todos|alle
+События от донатов|Donation events|Eventos por donación|Eventos por doação|Spenden-Events
+свои суммы|custom amounts|importes propios|valores próprios|eigene Beträge
+Битва площадок|Platform battle|Batalla de plataformas|Batalha de plataformas|Plattform-Duell
+Логотип|Logo|Logo|Logo|Logo
+можно убрать|removable|se puede quitar|removível|entfernbar
+Хочу Pro|I want Pro|Quiero Pro|Quero o Pro|Ich will Pro
+Виджет готовится к запуску. Цены и состав тарифов предварительные.|The widget is getting ready for launch. Prices and plan contents are preliminary.|El widget se prepara para su lanzamiento. Precios y planes son provisionales.|O widget está em preparação para o lançamento. Preços e planos são provisórios.|Das Widget wird für den Start vorbereitet. Preise und Tarifinhalte sind vorläufig.
+Что обычно спрашивают|Common questions|Preguntas frecuentes|Perguntas frequentes|Häufige Fragen
+Виджет уже можно поставить?|Can I install it now?|¿Ya se puede instalar?|Já dá para instalar?|Kann ich es schon installieren?
+Пока нет. Демо на этой странице работает, а подключение к каналу первыми получат участники раннего доступа.|Not yet. The demo on this page works, and early access members will be the first to connect their channels.|Todavía no. La demo de esta página funciona y quienes tengan acceso anticipado serán los primeros en conectar su canal.|Ainda não. A demo desta página funciona, e quem tiver acesso antecipado será o primeiro a conectar o canal.|Noch nicht. Die Demo auf dieser Seite läuft, und Teilnehmer mit frühem Zugang verbinden ihren Kanal als Erste.
+Какие площадки будут поддерживаться?|Which platforms will be supported?|¿Qué plataformas serán compatibles?|Quais plataformas serão compatíveis?|Welche Plattformen werden unterstützt?
+Начнём с Twitch. Затем планируем VK Видео Live, Kick и YouTube.|We start with Twitch. Kick, YouTube and VK Video Live are planned next.|Empezamos con Twitch. Después planeamos Kick, YouTube y VK Video Live.|Começamos pela Twitch. Depois planejamos Kick, YouTube e VK Video Live.|Wir starten mit Twitch. Danach sind Kick, YouTube und VK Video Live geplant.
+Он закроет мне картинку игры?|Will it cover my game?|¿Tapará mi juego?|Vai cobrir meu jogo?|Verdeckt es mein Spiel?
+Бойцы занимают нижнюю полосу экрана, фон прозрачный. Размер и положение меняются в OBS, как у любого источника.|Fighters stay in a strip at the bottom and the background is transparent. Resize and move it in OBS like any source.|Los luchadores ocupan la franja inferior y el fondo es transparente. Cambia tamaño y posición en OBS como con cualquier fuente.|Os lutadores ficam na faixa de baixo e o fundo é transparente. Ajuste tamanho e posição no OBS como em qualquer fonte.|Die Kämpfer bleiben im unteren Streifen, der Hintergrund ist transparent. Größe und Position änderst du in OBS wie bei jeder Quelle.
+Просядет ли FPS?|Will my FPS drop?|¿Bajarán mis FPS?|Meu FPS vai cair?|Sinken meine FPS?
+Графика лёгкая, двумерная. Нагрузку на разных компьютерах проверим на закрытом тесте и опубликуем результаты.|The graphics are light and 2D. We’ll measure the load on different computers during the closed test and publish the results.|Los gráficos son ligeros y en 2D. Mediremos la carga en distintos equipos durante la prueba cerrada y publicaremos los resultados.|Os gráficos são leves e em 2D. Vamos medir a carga em vários computadores no teste fechado e publicar os resultados.|Die Grafik ist leicht und zweidimensional. Im geschlossenen Test messen wir die Last auf verschiedenen Rechnern und veröffentlichen die Ergebnisse.
+Подойдёт ли маленькому каналу?|Does it suit small channels?|¿Sirve para canales pequeños?|Serve para canais pequenos?|Passt es zu kleinen Kanälen?
+Да. Здоровье босса подстраивается под число бойцов, так что рейд возможен и с тремя зрителями.|Yes. Boss health adapts to the number of fighters, so even three viewers can raid.|Sí. La vida del jefe se adapta al número de luchadores, así que basta con tres espectadores.|Sim. A vida do chefe se adapta ao número de lutadores, então três espectadores já bastam.|Ja. Die Lebenspunkte des Bosses passen sich der Zahl der Kämpfer an, ein Raid geht also schon mit drei Zuschauern.
+Как отменить Pro?|How do I cancel Pro?|¿Cómo cancelo Pro?|Como cancelo o Pro?|Wie kündige ich Pro?
+В кабинете, в любой момент. Канал вернётся на Free, а прогресс зрителей останется.|In your dashboard, at any time. Your channel returns to Free and viewer progress stays.|En tu panel, en cualquier momento. El canal vuelve a Free y el progreso del público se conserva.|No seu painel, a qualquer momento. O canal volta para o Free e o progresso do público permanece.|Jederzeit in deinem Dashboard. Der Kanal wechselt zurück zu Free, der Fortschritt der Zuschauer bleibt.
+Собери первый рейд раньше других|Lead your first raid before anyone else|Lidera tu primera raid antes que nadie|Lidere sua primeira raid antes de todos|Starte deinen ersten Raid vor allen anderen
+Ищем стримеров для закрытого теста. Маленькие каналы тоже подходят. За честный отзыв откроем Pro на три месяца.|We’re looking for streamers for a closed test. Small channels are welcome. Give honest feedback and get three months of Pro.|Buscamos streamers para una prueba cerrada. Los canales pequeños también valen. A cambio de una opinión sincera, tres meses de Pro.|Procuramos streamers para um teste fechado. Canais pequenos são bem-vindos. Em troca de um feedback sincero, três meses de Pro.|Wir suchen Streamer für einen geschlossenen Test. Kleine Kanäle sind willkommen. Für ehrliches Feedback gibt es drei Monate Pro.
+Ссылка на канал|Channel link|Enlace del canal|Link do canal|Link zum Kanal
+twitch.tv/канал|twitch.tv/channel|twitch.tv/canal|twitch.tv/canal|twitch.tv/kanal
+Где стримишь чаще|Where you stream most|Dónde transmites más|Onde você mais faz live|Wo du meistens streamst
+VK Видео Live|VK Video Live|VK Video Live|VK Video Live|VK Video Live
+Телеграм для связи|Telegram for contact|Telegram de contacto|Telegram para contato|Telegram für den Kontakt
+@ник|@name|@nombre|@nome|@name
+Согласен на обработку этих данных, чтобы мне ответили|I agree to the use of this data so you can reply to me|Acepto el uso de estos datos para que me respondan|Aceito o uso destes dados para receber uma resposta|Ich stimme der Nutzung dieser Daten zu, damit ihr mir antworten könnt
+Записаться на тест|Join the test|Unirme a la prueba|Entrar no teste|Am Test teilnehmen
+Демо|Demo|Demo|Demo|Demo
+Не связаны с Twitch, Kick, VK, YouTube и OBS. Названия принадлежат их владельцам.|Not affiliated with Twitch, Kick, VK, YouTube or OBS. Names belong to their owners.|Sin relación con Twitch, Kick, VK, YouTube ni OBS. Los nombres pertenecen a sus dueños.|Sem vínculo com Twitch, Kick, VK, YouTube ou OBS. Os nomes pertencem a seus donos.|Nicht verbunden mit Twitch, Kick, VK, YouTube oder OBS. Die Namen gehören ihren Inhabern.
+Воин|Warrior|Guerrero|Guerreiro|Krieger
+!воин|!warrior|!guerrero|!guerreiro|!krieger
+много здоровья|lots of health|mucha vida|muita vida|viel Leben
+Маг|Mage|Mago|Mago|Magier
+!маг|!mage|!mago|!mago|!magier
+сильный урон|heavy damage|mucho daño|muito dano|viel Schaden
+Лучник|Archer|Arquero|Arqueiro|Schütze
+!лучник|!archer|!arquero|!arqueiro|!bogen
+быстрые выстрелы|quick shots|tiros rápidos|tiros rápidos|schnelle Schüsse
+Хил|Healer|Sanador|Curandeiro|Heiler
+!хил|!healer|!sanador|!curandeiro|!heiler
+лечит отряд|heals the squad|cura al equipo|cura o time|heilt die Truppe
+Король Слизней|Slime King|Rey Slime|Rei Slime|Schleimkönig
+Рогатый Страж|Horned Guardian|Guardián Cornudo|Guardião Chifrudo|Gehörnter Wächter
+Лич|Lich|Liche|Lich|Lich
+ночной_кот|night_cat|gato_noche|gato_noturno|nachtkatze
+дед_инсайд|grandpa_gg|abuelo_gg|vovo_gg|opa_gg
+Кефир|Waffle|Churro|Pudim|Brezel
+Гром|Thunder|Trueno|Trovão|Donner
+Искра|Sparky|Chispa|Faísca|Funke
+го босса|boss when?|¿y el jefe?|cadê o chefe?|Boss jetzt!
+ахах|haha|jajaja|kkkk|haha
+кто на меня?|who wants a duel?|¿quién se atreve?|quem me encara?|wer traut sich?
+имба|so op|está rotísimo|muito apelão|viel zu stark
+хил, не спи|healer, wake up|healer, despierta|healer, acorda|Heiler, aufwachen
+это что за виджет?|what widget is this?|¿qué widget es?|que widget é esse?|welches Widget ist das?
+я следующий|I’m next|yo voy después|sou o próximo|ich bin der Nächste
+ещё раз!|one more!|¡otra vez!|de novo!|noch mal!
+маги решают|mages rule|los magos mandan|magos mandam|Magier regeln
+, класс можно сменить после боя|, you can switch class after the fight|, podrás cambiar de clase tras el combate|, troque de classe depois da luta|, Klassenwechsel erst nach dem Kampf
+в очереди: на сцене уже 20 бойцов|is in line: 20 fighters already on stage|está en cola: ya hay 20 luchadores|está na fila: já há 20 lutadores|wartet: schon 20 Kämpfer auf der Bühne
+Уровень|Level|Nivel|Nível|Level
+Сейчас рейд: дуэли после босса|Raid in progress: duels after the boss|Raid en curso: duelos después del jefe|Raid em andamento: duelos depois do chefe|Raid läuft: Duelle nach dem Boss
+Сначала выбери класс, например !воин|Pick a class first, for example !warrior|Primero elige clase, por ejemplo !guerrero|Primeiro escolha uma classe, por exemplo !guerreiro|Wähle zuerst eine Klasse, zum Beispiel !krieger
+Нет свободного соперника|No opponent is free|No hay rival libre|Nenhum rival livre|Kein Gegner frei
+Кто-то из вас уже в бою или повержен|One of you is already fighting or down|Uno de los dos ya combate o ha caído|Um de vocês já está lutando ou caiu|Einer von euch kämpft schon oder ist besiegt
+Дуэль:|Duel:|Duelo:|Duelo:|Duell:
+против|vs|contra|contra|gegen
+Босс уже на сцене|The boss is already here|El jefe ya está aquí|O chefe já está aqui|Der Boss ist schon da
+Некому сражаться|Nobody to fight|No hay quien luche|Não há quem lute|Niemand da zum Kämpfen
+Весь чат в бой!|All of chat, attack!|¡Todo el chat al ataque!|Chat inteiro, ao ataque!|Ganzer Chat, Angriff!
+Появился босс:|Boss incoming:|Aparece el jefe:|Surge o chefe:|Boss erscheint:
+Победа!|Victory!|¡Victoria!|Vitória!|Sieg!
+Последний удар:|Final hit:|Golpe final:|Golpe final:|Letzter Treffer:
+повержен. Последний удар:|defeated. Final hit:|derrotado. Golpe final:|derrotado. Golpe final:|besiegt. Letzter Treffer:
+. Больше всех урона:|. Most damage:|. Más daño:|. Mais dano:|. Höchster Schaden:
+Отряд пал|The squad has fallen|El equipo ha caído|O time caiu|Die Truppe ist gefallen
+Босс победил. Нужен реванш!|The boss wins. Rematch!|Gana el jefe. ¡Revancha!|O chefe venceu. Revanche!|Der Boss gewinnt. Revanche!
+Босс победил весь чат|The boss beat all of chat|El jefe venció a todo el chat|O chefe venceu o chat inteiro|Der Boss hat den ganzen Chat besiegt
+Донат|Donation|Donación|Doação|Spende
+метеорит|meteor|meteorito|meteoro|Meteor
+побеждает|beats|vence a|vence|besiegt
+Щедрый_гость|Kind_guest|Alma_noble|Alma_nobre|Edler_Gast
+Аноним|Anonymous|Anónimo|Anônimo|Anonym
+Добряк|GoodSoul|Generoso|Generoso|Gute_Seele
+донат|donated|dona|doou|spendet
+Исцеление|Healing|Curación|Cura|Heilung
+от|from|de|de|von
+Метеорит!|Meteor!|¡Meteorito!|Meteoro!|Meteor!
+Босса нет: отряд получает опыт|No boss: the squad gains XP|Sin jefe: el equipo gana XP|Sem chefe: o time ganha XP|Kein Boss: Die Truppe erhält EP
+На сцене нет бойца|Not on stage:|No está en escena:|Não está em cena:|Nicht auf der Bühne:
+!статы|!stats|!stats|!stats|!stats
+, уровень|, level|, nivel|, nível|, Level
+, опыт|, XP|, XP|, XP|, EP
+, побед|, wins:|, victorias:|, vitórias:|, Siege:
+!босс|!boss|!jefe|!chefe|!boss
+Босса призывает стример: кнопка на пульте|The streamer summons the boss with a button|El streamer invoca al jefe con un botón|O streamer invoca o chefe com um botão|Der Streamer beschwört den Boss per Knopf
+Команды: !воин !маг !лучник !хил !дуэль !статы|Commands: !warrior !mage !archer !healer !duel !stats|Comandos: !guerrero !mago !arquero !sanador !duelo !stats|Comandos: !guerreiro !mago !arqueiro !curandeiro !duelo !stats|Befehle: !krieger !magier !bogen !heiler !duell !stats
+!дуэль @|!duel @|!duelo @|!duelo @|!duell @
+Удар по всем!|Everyone gets hit!|¡Golpe a todos!|Golpe em todos!|Schlag auf alle!
+Здесь картинка твоего стрима|Your stream goes here|Aquí va tu stream|Sua live fica aqui|Hier ist dein Stream
+сделано в «Рейд чата»|made with Chat Raid|hecho con Chat Raid|feito com Chat Raid|erstellt mit Chat Raid
+Лес|Forest|Bosque|Floresta|Wald
+Перевал|Mountain pass|Montaña|Montanha|Gebirge
+Вулкан|Volcano|Volcán|Vulcão|Vulkan
+Склеп|Crypt|Cripta|Cripta|Gruft
+Стоит впереди и держит удар. Лучший выбор для первой дуэли.|Stands up front and soaks up hits. The best pick for a first duel.|Va en primera línea y aguanta los golpes. La mejor opción para el primer duelo.|Fica na linha de frente e aguenta os golpes. A melhor escolha para o primeiro duelo.|Steht vorn und steckt ein. Die beste Wahl fürs erste Duell.
+Бьёт редко, но больно. Издалека опасен, вблизи хрупок.|Strikes rarely but hard. Deadly at range, fragile up close.|Golpea poco, pero fuerte. Letal de lejos, frágil de cerca.|Ataca pouco, mas forte. Letal de longe, frágil de perto.|Trifft selten, aber hart. Aus der Ferne gefährlich, im Nahkampf zerbrechlich.
+Стреляет чаще всех и держит дистанцию.|Shoots faster than anyone and keeps their distance.|Dispara más rápido que nadie y guarda la distancia.|Atira mais rápido que todos e mantém distância.|Schießt am schnellsten und hält Abstand.
+Лечит самого раненого в отряде. Без него долгий рейд не вытянуть.|Heals whoever is hurt the most. Long raids are lost without one.|Cura a quien está más herido. Sin él no se aguanta una raid larga.|Cura quem está mais ferido. Sem ele, não dá para aguentar uma raid longa.|Heilt den am schwersten Verletzten. Ohne ihn ist ein langer Raid kaum zu schaffen.
+Здоровье|Health|Vida|Vida|Leben
+Урон|Damage|Daño|Dano|Schaden
+Скорость|Speed|Velocidad|Velocidade|Tempo
+Мягкий, весёлый и очень живучий. Хорош для первого рейда. Доступен во Free.|Soft, cheerful and very tough. Great for a first raid. Included in Free.|Blando, alegre y muy resistente. Ideal para la primera raid. Incluido en Free.|Mole, alegre e muito resistente. Ótimo para a primeira raid. Incluído no Free.|Weich, fröhlich und sehr zäh. Gut für den ersten Raid. In Free enthalten.
+Каждый четвёртый удар накрывает весь отряд. Доступен во Free.|Every fourth strike hits the whole squad. Included in Free.|Cada cuarto golpe alcanza a todo el equipo. Incluido en Free.|A cada quatro golpes, um atinge o time inteiro. Incluído no Free.|Jeder vierte Schlag trifft die ganze Truppe. In Free enthalten.
+Хозяин склепа. Приходит на каналы с Pro.|Master of the crypt. Visits channels with Pro.|Señor de la cripta. Visita los canales con Pro.|Senhor da cripta. Visita canais com Pro.|Herr der Gruft. Besucht Kanäle mit Pro.
+Вызвать на бой|Fight this boss|Retar al jefe|Desafiar o chefe|Zum Kampf fordern
+Ударить за|Hit for|Golpear por|Golpear por|Zuschlagen für
+Ударить|Hit|Golpear|Golpear|Schlagen
+Босс повержен. Больше всех урона нанёс|Boss defeated. Most damage dealt by|Jefe derrotado. Más daño:|Chefe derrotado. Mais dano:|Boss besiegt. Höchster Schaden:
+. Нажми ещё раз, чтобы начать заново.|. Tap again to restart.|. Pulsa otra vez para reiniciar.|. Toque de novo para recomeçar.|. Tippe noch einmal für einen Neustart.
+Ударов до победы:|Hits to victory:|Golpes para ganar:|Golpes para vencer:|Treffer bis zum Sieg:
+в год, около 208 ₽ в месяц|per year, about $2.75 a month|al año, unos $2.75 al mes|por ano, cerca de R$ 13,92 por mês|pro Jahr, etwa 2,75 € im Monat
+Заявка не отправлена: форма ещё не подключена к серверу.|Not sent: this form isn’t connected to a server yet.|No se ha enviado: el formulario aún no está conectado a un servidor.|Não enviado: o formulário ainda não está conectado a um servidor.|Nicht gesendet: Das Formular ist noch nicht mit einem Server verbunden.
+Отправляем...|Sending...|Enviando...|Enviando...|Wird gesendet...
+Готово! Напишем в Телеграм, когда откроем тест.|Done! We’ll message you on Telegram when the test opens.|¡Listo! Te escribiremos por Telegram cuando abramos la prueba.|Pronto! Vamos avisar no Telegram quando o teste abrir.|Fertig! Wir schreiben dir auf Telegram, sobald der Test startet.
+Не получилось отправить. Попробуй ещё раз через минуту.|Couldn’t send. Try again in a minute.|No se pudo enviar. Inténtalo de nuevo en un minuto.|Não foi possível enviar. Tente de novo em um minuto.|Senden fehlgeschlagen. Versuche es in einer Minute noch einmal.
+Выбери класс, и твой боец выйдет на сцену|Pick a class and your fighter joins the stage|Elige clase y tu luchador saldrá a escena|Escolha uma classe e seu lutador entra em cena|Wähle eine Klasse und dein Kämpfer betritt die Bühne
