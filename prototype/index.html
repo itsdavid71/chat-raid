@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Рейд чата</title>
+<meta name="claude:search" content="Играбельный прототип виджета для OBS: зрители стрима становятся пиксельными RPG-воинами. Команды в чате выбирают класс, запускают дуэли и бой с боссом, донаты лечат отряд или роняют метеорит. Пиксельная сцена с лесом или склепом, под ней чат и пульт стримера. Похоже на Stream Avatars, чат-игра, оверлей, idle RPG.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Pixelify+Sans:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#12332f;--deep:#0b2321;--panel:#1b4640;--ink:#f8edd6;--soft:#b9cdbd;--hot:#f2553d;--gold:#f3c558}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,button{font-family:"Pixelify Sans","Golos Text",sans-serif}
+h1{font-size:34px;line-height:1.05;margin:0}h2{font-size:22px;line-height:1.1;margin:0 0 10px}
+p{margin:0}
+button,input{font-size:16px;min-height:44px;border:0;color:var(--ink)}
+button{background:var(--panel);padding:8px 14px;cursor:pointer;box-shadow:inset 0 -4px #0004;font-weight:500}
+button:active{transform:translateY(2px)}button[aria-pressed=true]{background:var(--ink);color:var(--deep)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{padding:16px max(16px,4vw) 14px;display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline}
+header p{color:var(--soft)}
+#stage{position:relative;background:var(--deep);height:clamp(300px,50vh,470px);border-block:6px solid var(--deep)}
+@media(max-width:640px){#stage{position:sticky;top:0;z-index:2;height:250px}}
+#stage canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
+</style>
+<header><h1>Рейд чата</h1><p>Прототип виджета: зрители и донаты сымитированы</p></header>
+<div id="stage"><canvas id="cv" role="img" aria-label="Пиксельные бойцы зрителей на сцене"></canvas></div>
+<style>
+main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);max-width:1240px;margin:auto;gap:28px;padding:22px max(16px,4vw) 40px}
+@media(max-width:640px){main{grid-template-columns:minmax(0,1fr)}}
+#log{height:190px;overflow-y:auto;background:var(--deep);padding:10px 12px;font-size:15px;overflow-wrap:anywhere}
+#log b{font-weight:600}#log .sys{color:var(--gold)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+form{display:flex;gap:8px;margin-top:8px}
+input{background:var(--ink);color:var(--deep);padding:8px 12px;width:100%}
+#nick{flex:0 0 30%}#send{flex:none;background:var(--hot);color:#fff}
+#cls button{flex:1 1 40%;text-align:left;display:flex;align-items:center;gap:10px}
+#cls canvas{width:36px;height:48px;flex:none}
+section+section h2,.sub{margin-top:20px}
+#bossBtn{background:var(--hot);color:#fff;font-size:20px;flex:1 1 100%;min-height:54px}
+#top{margin:0;padding:0;list-style:none}#top li{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:6px 0;border-bottom:2px solid var(--panel)}
+.note{color:var(--soft);font-size:14px;margin-top:8px}
+</style>
+<main>
+<div>
+<section><h2>Зритель: выбери класс</h2><div class="row" id="cls"></div></section>
+<section><h2>Чат</h2><div id="log" tabindex="0" aria-label="Чат"></div>
+<form id="f"><input id="nick" aria-label="Твой ник" maxlength="14" value="Ты"><input id="msg" aria-label="Сообщение" maxlength="80" placeholder="!дуэль @ник" autocomplete="off"><button id="send">Отправить</button></form>
+<div class="row"><button data-c="!дуэль">!дуэль</button><button data-c="!статы">!статы</button></div>
+<p class="note">!дуэль без ника выберет случайного соперника. Дальше бой идёт сам.</p></section>
+</div>
+<div>
+<section><h2>Пульт стримера</h2><div class="row"><button id="bossBtn">Призвать босса</button>
+<button data-d="100">100 ₽: лечение</button><button data-d="300">300 ₽: метеорит</button><button data-d="500">500 ₽: призыв босса</button></div></section>
+<section><h2>Сцена</h2><div class="row" id="loc"><button data-l="forest">Лес</button><button data-l="crypt">Склеп (Pro)</button><button data-l="over">Поверх стрима</button></div>
+<div class="row"><button id="pro" aria-pressed="false">Режим Pro</button><button id="bots" aria-pressed="true">Живой чат</button><button id="pause" aria-pressed="false">Пауза</button></div>
+<p class="note">Pro открывает склеп и убирает логотип со сцены.</p></section>
+<section><h2>Лучшие бойцы</h2><ol id="top"></ol></section>
+</div>
+</main>
+<script>{
+const $=i=>document.getElementById(i),R=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const base={k:'#1a1218',s:'#f0b98a',w:'#fff6e4',g:'#f3c558',t:'#6b4630',m:'#c9d3da',n:'#7f8d9b',h:'#f0b440',r:'#e23b35',o:'#ff9a3d'};
+const legs=[["..kttkttk...","..kttkttk...","..kkkkkkk..."],["..kttkttk...",".kttk.kttk..",".kkk...kkk.."]];
+const C={
+warrior:{n:'Воин',cmd:'!воин',d:'много здоровья',hp:130,dmg:15,cd:1.1,melee:1,p:{a:'#d8432f',b:'#96283a',l:'#f47a4c'},
+ s:["...kkkkk....","..knmmmmk...",".knmmmmmmk..",".knmmmwmmk..",".knnkkkkkk..",".knnsskskk..","..kssssssk..","..kkkkkkk...",".kbaaaaalk..","kmkbaaaalkk.","knkbaaaalksk",".kkgggggggk.","..kbaaaaak.."],
+ w:["..k..",".kwk.",".kmk.",".kmk.",".kmk.",".kmk.","kgggk",".ktk.","..k.."]},
+mage:{n:'Маг',cmd:'!маг',d:'сильный урон',hp:75,dmg:24,cd:1.7,shot:'#66d9ff',p:{a:'#3f6fd8',b:'#29408f',l:'#7db0ff'},
+ s:["......kk....",".....kalk...","....kaalk...","...kbaaalk..","..kggggggk..",".kbaaaaaalk.","kkkkkkkkkkkk","..kwssksk...","..kwwwwwk...","..kbwwwalk..",".kbaawaaalk.",".kbaaaaaask.",".kbaaaaaalk."],
+ robe:[".kbaaaaaalk.",".kbbaabaalk.",".kkkkkkkkkk."],
+ w:[".kkk.","kllak","klaak",".kkk.",".ktk.",".ktk.",".ktk.",".ktk.",".ktk.",".ktk.",".kkk."]},
+archer:{n:'Лучник',cmd:'!лучник',d:'быстрые выстрелы',hp:90,dmg:13,cd:.85,shot:'#fff6e4',p:{a:'#4fa24a',b:'#2d6b40',l:'#93d25e'},
+ s:["....kkkk....","...kaaalk...","..kbaaaalk..",".kbaakkkkk..",".kbakssksk..",".kbakssssk..","..kbkkkkk...","..kbaaalk...","rkkbaaaalk..","kgkbaaaask..","kgkttttttk..",".kkbaaaalk..","..kbaaaalk.."],
+ w:["kk...","kgk..",".wgk.",".w.gk",".w.gk",".w.gk",".wgk.","kgk..","kk..."]},
+healer:{n:'Хил',cmd:'!хил',d:'лечит отряд',hp:85,dmg:9,cd:1.4,shot:'#ffe58a',heal:20,p:{a:'#e8608a',b:'#cbb9a4',l:'#ff9db8'},
+ s:["...kkkkkk...","..khhhhhhk..",".khhhhhhhhk.",".khhhkkkkk..",".khhsskskk..",".khhssssk...",".khhkssk....","..kkwwwwk...",".kbwwaawwk..",".kbwaaaawsk.",".kbwwaawwwk.",".kbwwwwwwk..",".kbwwwwwwk.."],
+ robe:[".kbwwwwwwwk.",".kbwwbwwwwk.",".kkkkkkkkkk."],
+ w:["..k..",".kgk.","kgrgk",".kgk.",".kgk.",".ktk.",".ktk.",".ktk.",".kkk."]}};
+const bossDef=[
+{n:'Король Слизней',p:{a:'#58c14d',b:'#2c7a45',l:'#a9ec70'},m:["..............","........k...k.",".......kgk.kgk",".......kggkgrr",".......kgggggg",".......kkkkkkk",".....kkaaaaaaa","...kkaalllaaaa","..kaallwlaaaaa",".kaallwlaaaaaa",".kaallaaakkkaa","kaaalaaakwwkaa","kaaaaaaakwkkaa","kaaaaaaaakkkaa","kaaaaaaaaaaaaa","kbaaaaaakkkkkk","kbaaaaaaakrrrr","kbbaaaaaaakrrr","kbbbaaaaaaakkk","kbbbbbaaaaaaaa",".kbbbbbbbbbbbb","..kkkkkkkkkkkk"]},
+{n:'Рогатый Страж',p:{a:'#a8323a',b:'#661f38',l:'#dd5a42'},m:["kk............","kwk...........","kwwk..........",".kwwk..kkkkkkk",".kwwwkkaaaaaaa","..kwwkallaaaaa","...kkaallaaaaa","....kaakkkaaaa","....kakgokkaaa","....kaakkkkaaa","....kbaaaaaakk","....kbawkwkkkw",".kkkkbakrrrrrr","kallkkbkwkwkkk","kalaakkbbbbbbb","kaaaakmmmmmmmm","kbaaaknmmmggmm","kbaaakknmmggrr",".kbaak.knmmggg",".kbaakkbnnmmmm","kwkwkwkbbaaaaa",".k.k.kkbbaaaaa","......kbbaakkk",".....kbbbaak..",".....kkkkkkk.."]}];
+function sprite(rows,p,mirror,flash){const w=mirror?rows[0].length*2:Math.max(...rows.map(r=>r.length)),c=document.createElement('canvas');c.width=w;c.height=rows.length;const x=c.getContext('2d'),q={...base,...p};
+ rows.forEach((r,y)=>{if(mirror)r=r+[...r].reverse().join('');[...r].forEach((ch,i)=>{if(ch!=='.'){x.fillStyle=flash?'#fff':q[ch]||'#f0f';x.fillRect(i,y,1,1)}})});return c}
+for(const k in C){const c=C[k];c.f=[0,1].map(i=>sprite([...c.s,...(c.robe||legs[i])],c.p));c.hit=sprite([...c.s,...(c.robe||legs[0])],c.p,0,1);c.wp=sprite(c.w,c.p)}
+for(const b of bossDef){b.img=sprite(b.m,b.p,1);b.hit=sprite(b.m,b.p,1,1)}
+$('cls').innerHTML=Object.values(C).map(c=>`<button data-c="${c.cmd}"><canvas width="12" height="16"></canvas><span>${c.n}<br><small>${c.d}</small></span></button>`).join('');
+Object.values(C).forEach((c,i)=>$('cls').querySelectorAll('canvas')[i].getContext('2d').drawImage(c.f[0],0,0));
+
+// ---------- состояние ----------
+const cv=$('cv'),g=cv.getContext('2d');let W=300,H=140,S=3,bg={};
+let F=[],boss=null,shots=[],fx=[],parts=[],T=0,shake=0,banner=null,meteor=null,loc='forest',pro=false,bots=true,paused=false,nextBot=2,nextDuel=5,bossN=0;
+const plats=['Twitch','Kick','VK'],pc={Twitch:'#c9a2ff',Kick:'#7dec6a',VK:'#7ab8ff'};
+const names=['Bublik_88','ночной_кот','Pelmen','LisaPlay','дед_инсайд','Vortex','Кефир','sova_tv','Гром','mr_Tapok','Искра','Barsik2000'];
+const talk=['го босса','ахах','кто на меня?','имба','хил, не спи','gg','это что за виджет?','я следующий','ещё раз!','маги решают'];
+const find=n=>F.find(f=>f.nick.toLowerCase()===n.toLowerCase());
+function say(n,t,p){const d=document.createElement('div');if(n){const b=document.createElement('b');b.textContent=n+': ';b.style.color=pc[p]||'#f3c558';d.append(b,t)}else{d.className='sys';d.textContent=t}
+ const l=$('log');l.append(d);while(l.children.length>60)l.firstChild.remove();l.scrollTop=l.scrollHeight}
+const pop=(x,y,t,c)=>fx.push({x,y,t,c,l:1});
+function burst(x,y,c,n=8){if(calm)return;for(let i=0;i<n;i++)parts.push({x,y,vx:R(-35,35),vy:R(-60,-10),c,l:R(.3,.8)})}
+const maxHp=f=>Math.round(C[f.cls].hp*(1+.08*(f.lvl-1)));
+function join(nick,cls,plat,lvl=1){let f=find(nick);
+ if(f){if(f.duel||boss)return say(0,`${nick}, класс можно сменить после боя`);f.cls=cls;f.hp=maxHp(f);burst(f.x,gy(f)-8,C[cls].p.l);return}
+ if(F.length>=20)return say(0,`${nick} в очереди: на сцене уже 20 бойцов`);
+ f={nick,cls,plat,lvl,xp:0,wins:0,x:R(14,W-14),y:R(0,16),dir:1,tx:R(14,W-14),wait:0,cd:R(0,1),atk:0,flash:0,dead:0,spot:Math.random(),dmg:0,drop:70};f.hp=maxHp(f);F.push(f);top()}
+const gy=f=>H-20+f.y;
+function xp(f,n){f.xp+=n;while(f.xp>=f.lvl*60){f.xp-=f.lvl*60;f.lvl++;f.hp=maxHp(f);pop(f.x,gy(f)-24,'Уровень '+f.lvl,'#f3c558');burst(f.x,gy(f)-10,'#f3c558',12)}}
+function duel(a,b){if(boss)return say(0,'Сейчас рейд: дуэли после босса');if(!a)return say(0,'Сначала выбери класс, например !воин');
+ const free=F.filter(f=>f!==a&&!f.duel&&!f.dead);b=b||pick(free);
+ if(!b||b===a)return say(0,'Нет свободного соперника');if(a.duel||b.duel||a.dead||b.dead)return say(0,'Кто-то из вас уже в бою или повержен');
+ a.duel=b;b.duel=a;a.hp=maxHp(a);b.hp=maxHp(b);b.y=a.y;say(0,`Дуэль: ${a.nick} против ${b.nick}`)}
+function summon(){if(boss)return say(0,'Босс уже на сцене');if(!F.length)return say(0,'Некому сражаться');
+ const d=bossDef[bossN++%2],hp=Math.round(F.reduce((s,f)=>s+C[f.cls].dmg/C[f.cls].cd*(1+.08*f.lvl),0)*24);
+ F.forEach(f=>{f.duel=null;f.dead=0;f.hp=maxHp(f);f.dmg=0});boss={d,hp,max:hp,x:W+30,cd:3,n:0,flash:0,by:{}};
+ banner={t:d.n,s:'Весь чат в бой!',l:2.6};say(0,`Появился босс: ${d.n}`);$('bossBtn').disabled=true}
+function endBoss(win,last){const b=boss;boss=null;shots=[];$('bossBtn').disabled=false;
+ if(win){burst(b.x,H-34,b.d.p.l,50);burst(b.x,H-30,'#f3c558',30);const best=[...F].sort((a,c)=>c.dmg-a.dmg)[0];
+  banner={t:'Победа!',s:`Последний удар: ${last}`,l:4.5};say(0,`${b.d.n} повержен. Последний удар: ${last}. Больше всех урона: ${best.nick} (${Math.round(best.dmg)})`);F.forEach(f=>xp(f,f===best?90:50))}
+ else{banner={t:'Отряд пал',s:'Босс победил. Нужен реванш!',l:4};say(0,'Босс победил весь чат')}
+ F.forEach(f=>{f.dead=0;f.hp=maxHp(f);f.tx=R(14,W-14)});top()}
+function hurt(t,n,by){if(t===boss){boss.hp-=n;if(!by)boss.flash=.12;const k=by?by.plat:'Донат';boss.by[k]=(boss.by[k]||0)+n;if(by)by.dmg+=n;pop(boss.x+R(-14,14),H-50,n,'#fff6e4');if(boss.hp<=0)endBoss(true,by?by.nick:'метеорит');return}
+ if(!F.includes(t)||t.dead)return;t.hp-=n;t.flash=.1;pop(t.x,gy(t)-20,n,'#ff8a70');
+ if(t.hp<=0){t.hp=0;t.dead=boss?9:5;burst(t.x,gy(t)-8,'#c9d3da',12);
+  if(t.duel){const w=t.duel;w.duel=t.duel=null;w.wins++;w.hp=maxHp(w);xp(w,40);pop(w.x,gy(w)-30,'Победа!','#f3c558');say(0,`${w.nick} побеждает ${t.nick}`);top()}
+  else if(boss&&F.every(f=>f.dead))endBoss(false)}}
+function donate(n){const who=pick(['Щедрый_гость','Аноним','Добряк']);say(who,`донат ${n} ₽`);
+ if(n===100){F.forEach(f=>{f.dead=0;const h=maxHp(f)-f.hp;f.hp=maxHp(f);if(h>0)pop(f.x,gy(f)-22,'+'+Math.round(h),'#8df07a');burst(f.x,gy(f)-6,'#8df07a',5)});banner={t:'Исцеление',s:`от ${who}`,l:2}}
+ if(n===300){meteor={x:W*.35,y:-20,l:1};banner={t:'Метеорит!',s:boss?`от ${who}`:'Босса нет: отряд получает опыт',l:2}}
+ if(n===500)summon()}
+function command(n,t,p){say(n,t,p);const m=t.trim().toLowerCase(),k=Object.keys(C).find(k=>C[k].cmd===m.split(/\s/)[0]);
+ if(k)return join(n,k,p);
+ if(m.startsWith('!дуэль')){const q=t.trim().split(/\s+/)[1];const b=q&&find(q.replace(/^@/,''));if(q&&!b)return say(0,`На сцене нет бойца ${q}`);return duel(find(n),b)}
+ if(m==='!статы'){const f=find(n);return say(0,f?`${n}: ${C[f.cls].n}, уровень ${f.lvl}, опыт ${f.xp}/${f.lvl*60}, побед ${f.wins}`:'Сначала выбери класс, например !воин')}
+ if(m==='!босс')return say(0,'Босса призывает стример: кнопка на пульте');
+ if(m[0]==='!')say(0,'Команды: !воин !маг !лучник !хил !дуэль !статы')}
+function top(){const l=[...F].sort((a,b)=>b.lvl-a.lvl||b.wins-a.wins||b.xp-a.xp).slice(0,5);$('top').replaceChildren(...l.map(f=>{const li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('span');a.textContent=`${f.nick}, ${C[f.cls].n.toLowerCase()}`;b.textContent=`ур. ${f.lvl}, побед ${f.wins}`;li.append(a,b);return li}))}
+
+// ---------- шаг игры ----------
+function step(dt){T+=dt;shake=Math.max(0,shake-dt);
+ if(bots){if((nextBot-=dt)<0){nextBot=R(1.6,4);const n=pick(names),f=find(n);if(!f&&F.length<12)command(n,pick(Object.values(C)).cmd,pick(plats));else say(n,pick(talk),f?f.plat:pick(plats))}
+  if(!boss&&(nextDuel-=dt)<0){nextDuel=R(8,13);const a=pick(F.filter(f=>!f.duel&&!f.dead&&names.includes(f.nick)));if(a){const b=pick(F.filter(f=>f!==a&&!f.duel&&!f.dead&&names.includes(f.nick)));if(b)command(a.nick,'!дуэль @'+b.nick,a.plat)}}}
+ for(const f of [...F]){f.cd-=dt;f.atk=Math.max(0,f.atk-dt);f.flash-=dt;f.drop=Math.max(0,f.drop-dt*190);f.move=0;
+  if(f.dead){f.dead-=dt;if(f.dead<=0){f.dead=0;f.hp=maxHp(f);burst(f.x,gy(f)-8,'#fff6e4')}continue}
+  const c=C[f.cls],t=f.duel||boss;let gx;
+  if(t){const d=t===boss?1:Math.sign(t.x-f.x)||1;f.dir=d;
+   if(t===boss)gx=c.melee?Math.min(boss.x,W-32)-20-f.spot*14:W*(.08+f.spot*.5);else gx=Math.abs(t.x-f.x)>(c.melee?13:58)?t.x-d*12:f.x}
+  else{if(Math.abs(f.tx-f.x)<2){f.wait-=dt;if(f.wait<0){f.tx=R(12,W-12);f.wait=R(.5,3)}}gx=f.tx}
+  const dx=gx-f.x;if(Math.abs(dx)>1){f.x+=Math.sign(dx)*Math.min(Math.abs(dx),(t?48:18)*dt);f.move=1;if(!t)f.dir=Math.sign(dx)}
+  if(t&&f.cd<=0&&(t!==boss||boss.x<W-20)&&(c.melee?Math.abs(dx)<4&&Math.abs(t.x-f.x)<40:Math.abs(t.x-f.x)<62||t===boss&&Math.abs(dx)<4)){f.cd=c.cd*R(.85,1.15);f.atk=.25;
+   const n=Math.round(c.dmg*(1+.08*(f.lvl-1))*R(.8,1.25));
+   if(c.heal){const w=(f.duel?[f]:F.filter(a=>!a.dead)).sort((a,b)=>a.hp/maxHp(a)-b.hp/maxHp(b))[0];if(w.hp<maxHp(w)*.7){const h=f.duel?7:c.heal;w.hp=Math.min(maxHp(w),w.hp+h);pop(w.x,gy(w)-22,'+'+h,'#8df07a');burst(w.x,gy(w)-8,'#8df07a',4);if(!f.duel)continue}}
+   if(c.melee)hurt(t,n,f);else shots.push({x:f.x+f.dir*8,y:gy(f)-9,t,n,by:f,c:c.shot,k:f.cls})}}
+ if(boss){const b=boss;b.flash-=dt;if(b.x>W-32)b.x=Math.max(W-32,b.x-28*dt);else if((b.cd-=dt)<0){b.cd=1.7;b.n++;b.jump=.35;if(!calm)shake=.2;const a=F.filter(f=>!f.dead);
+   if(b.n%4===0){banner={t:'Удар по всем!',s:'',l:1};a.forEach(f=>hurt(f,Math.round(R(16,28))))}else{const f=pick(a);if(f){burst(f.x,gy(f)-4,b.d.p.l,10);hurt(f,Math.round(R(38,62)))}}}if(boss)boss.jump=Math.max(0,(boss.jump||0)-dt)}
+ for(const s of shots){const ty=s.t===boss?H-34:gy(s.t)-9,dx=s.t.x-s.x,dy=ty-s.y,d=Math.hypot(dx,dy);if(d<6){s.x=1e9;burst(s.t.x,ty,s.c,4);hurt(s.t,s.n,s.by)}else{s.x+=dx/d*170*dt;s.y+=dy/d*170*dt}}
+ shots=shots.filter(s=>s.x<1e8&&(s.t===boss||F.includes(s.t)&&!s.t.dead));
+ if(meteor){const m=meteor,tx=boss?boss.x:W*.5;m.l-=dt*1.2;m.x=tx-Math.max(0,m.l)*90;m.y=H-30-Math.max(0,m.l)*(H-10);if(!calm)parts.push({x:m.x,y:m.y,vx:R(-20,5),vy:R(-30,0),c:pick(['#ff9a3d','#f2553d','#f3c558']),l:.5});
+  if(m.l<=0){meteor=null;if(!calm)shake=.4;burst(tx,H-24,'#ff9a3d',40);if(boss)hurt(boss,Math.round(boss.max*.18));else F.forEach(f=>xp(f,15))}}
+ for(const p of parts){p.l-=dt;p.vy+=140*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}parts=parts.filter(p=>p.l>0);
+ for(const p of fx){p.l-=dt;p.y-=14*dt}fx=fx.filter(p=>p.l>0);if(banner&&(banner.l-=dt)<0)banner=null}
+
+// ---------- рисование ----------
+function scene(k){const c=document.createElement('canvas');c.width=Math.ceil(W);c.height=Math.ceil(H);const x=c.getContext('2d'),r=(a,b,w,h,f)=>{x.fillStyle=f;x.fillRect(a|0,b|0,Math.ceil(w),Math.ceil(h))};let s=7;const n=()=>(s=s*16807%2147483647)/2147483647;const G=H-26;
+ if(k==='forest'){['#1f5a5c','#2f7468','#5a9470','#97b373','#dcc679','#f3a967'].forEach((q,i)=>r(0,i*G/6,W,G/6+1,q));
+  x.fillStyle='#fff0bd';for(let y=-15;y<=15;y++){const w=Math.sqrt(225-y*y)|0;x.fillRect((W*.7|0)-w,(G*.55|0)+y,w*2,1)}
+  [['#56875f',.36,14],['#2f6552',.26,20],['#17443f',.12,28]].forEach(([q,h,w])=>{for(let i=-10;i<W+10;i+=w*.6){const t=G*(1-h)-n()*G*.22,cx=i+n()*6;for(let y=t;y<G;y++){const z=((y-t)%14)/14*w*.32+(y-t)/(G-t)*w*.3;r(cx-z,y,z*2+1,1,q)}}});
+  r(0,G,W,H,'#2d6b3c');r(0,G,W,2,'#93d25e');r(0,G+16,W,H,'#4a3428');for(let i=0;i<W*1.2;i++)r(n()*W,G+2+n()*13,2,1,n()>.5?'#4fa24a':'#235736');for(let i=0;i<W/3;i++)r(n()*W,G+18+n()*8,3,2,'#6b4630')}
+ else if(k==='crypt'){r(0,0,W,H,'#2d2734');for(let y=0,j=0;y<G;y+=9,j++)for(let i=-(j%2)*9;i<W;i+=18)r(i,y,17,8,['#443a49','#4c4150','#3d3442'][n()*3|0]);
+  for(let i=W*.1;i<W;i+=W*.27){r(i,0,14,G,'#6a5b66');r(i,0,4,G,'#8a7a80');r(i+11,0,3,G,'#463a48');r(i-3,G-8,20,8,'#7b6a72');r(i-3,0,20,7,'#7b6a72');const t=i+W*.135;r(t,G*.5,3,12,'#6b4630');for(const [z,q] of [[22,'#ff9a3d18'],[14,'#ff9a3d28']])for(let y=-z;y<=z;y++){const w=Math.sqrt(z*z-y*y);r(t+1-w,G*.5-4+y,w*2,1,q)}r(t-1,G*.5-6,5,7,'#f2553d');r(t,G*.5-5,3,5,'#f3c558')}
+  r(0,G,W,H,'#5b4d58');r(0,G,W,2,'#93838a');for(let i=0;i<W;i+=22){r(i,G+2,1,30,'#40353f')}r(0,G+13,W,1,'#40353f')}
+ else{r(0,0,W,H,'#24403d');for(let y=0;y<H;y+=10)for(let i=(y/10%2)*10;i<W;i+=20)r(i,y,10,10,'#2c4d49')}
+ return c}
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1,ow=W;S=r.width<600?2.4:4;cv.width=r.width*d;cv.height=r.height*d;W=r.width/S;H=r.height/S;bg={};F.forEach(f=>{f.x*=W/ow;f.tx*=W/ow});if(boss&&boss.x>W-32)boss.x=W-32;g.setTransform(cv.width/W,0,0,cv.height/H,0,0)}
+function text(t,x,y,px,c,al='center'){g.font=`${px>16?700:600} ${px/S}px "${px>16?'Pixelify Sans':'Golos Text'}",sans-serif`;g.textAlign=al;g.lineJoin='round';g.lineWidth=(px>16?6:3.5)/S;g.strokeStyle='#0b1a18';g.strokeText(t,x,y);g.fillStyle=c;g.fillText(t,x,y)}
+const box=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
+function draw(){g.imageSmoothingEnabled=false;bg[loc]=bg[loc]||scene(loc);g.save();if(shake)g.translate(R(-1.5,1.5),R(-1.5,1.5));g.drawImage(bg[loc],0,0);
+ if(loc==='over')text('Здесь картинка твоего стрима',W/2,H*.42,18,'#b9cdbd');
+ if(boss){const b=boss,i=b.flash>0?b.d.hit:b.d.img,w=i.width*1.7,h=i.height*1.7,sq=Math.sin(T*3)*1.2,y=H-10-(b.jump?Math.sin(b.jump/.35*Math.PI)*9:0);box(b.x-w*.4,H-12,w*.8,4,'#0005');g.drawImage(i,b.x-w/2,y-h-sq,w,h+sq)}
+ for(const f of [...F].sort((a,b)=>a.y-b.y)){const y=gy(f)-f.drop,c=C[f.cls];box(f.x-5,gy(f)-1,10,2,'#0005');
+  if(f.dead){box(f.x-4,y-9,8,9,'#8b949a');box(f.x-3,y-10,6,1,'#c9d3da');box(f.x-.5,y-8,1,5,'#40484c');box(f.x-2,y-7,4,1,'#40484c')}
+  else{const fr=f.move&&(T*8|0)%2,bob=f.move?fr:(T*2+f.spot*9|0)%2*.5;g.save();g.translate(f.x+f.dir*(f.atk?3:0),y);g.scale(f.dir,1);g.drawImage(f.flash>0?c.hit:c.f[fr?1:0],-6,-16-bob);g.translate(5,-4-bob);g.rotate(f.atk&&c.melee?1.3-f.atk*3:c.melee?.25:0);g.drawImage(c.wp,-2,-c.wp.height+2);g.restore();
+   const m=maxHp(f);if(f.hp<m||f.duel||boss){box(f.x-7,y-21,14,2.5,'#0b1a18');box(f.x-6.5,y-20.5,13*f.hp/m,1.5,f.hp/m>.35?'#8df07a':'#f2553d')}}
+  if(!boss||S>3||f.nick===$('nick').value)text(f.nick,f.x,y-(f.dead?12:23),13,f.nick===$('nick').value?'#f3c558':pc[f.plat]||'#fff')}
+ for(const s of shots){const z=s.k==='archer'?5:3;box(s.x-z/2,s.y-(z===5?.5:1.5),z,z===5?1:3,s.c)}
+ if(meteor){box(meteor.x-7,meteor.y-7,14,14,'#8a3b2c');box(meteor.x-5,meteor.y-9,10,18,'#f2553d');box(meteor.x-3,meteor.y-3,7,7,'#f3c558')}
+ for(const p of parts)box(p.x,p.y,1.5,1.5,p.c);for(const p of fx)text(p.t,p.x,p.y,15,p.c);g.restore();
+ if(boss){const w=Math.min(W-20,240),x=(W-w)/2;text(boss.d.n,W/2,10,20,'#f8edd6');box(x-1,13,w+2,8,'#0b1a18');box(x,14,w*Math.max(0,boss.hp/boss.max),6,'#f2553d');box(x,14,w*Math.max(0,boss.hp/boss.max),2,'#ff9478');
+  const e=Object.entries(boss.by).sort((a,b)=>b[1]-a[1]);if(e.length){const s=e.reduce((a,b)=>a+b[1],0);e.forEach(([k,v],i)=>text(`${k} ${Math.round(v/s*100)}%`,x+w*(i+.5)/e.length,28,13,pc[k]||'#f3c558'))}}
+ if(banner){text(banner.t,W/2,H*.42,34,'#f3c558');if(banner.s)text(banner.s,W/2,H*.42+10,15,'#f8edd6')}
+ if(!pro)text('сделано в «Рейд чата»',W-4,boss?H-3:9,13,'#f8edd6','right')}
+let last=0;function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;if(!paused)step(dt);draw();requestAnimationFrame(loop)}
+
+// ---------- управление ----------
+const me=()=>$('nick').value.trim().slice(0,14)||'Ты';
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>command(me(),b.dataset.c,'Twitch'));
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>donate(+b.dataset.d));
+$('bossBtn').onclick=summon;$('f').onsubmit=e=>{e.preventDefault();const v=$('msg').value.trim();if(v)command(me(),v,'Twitch');$('msg').value=''};
+function ui(){document.querySelectorAll('[data-l]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.l===loc);if(b.dataset.l==='crypt')b.disabled=!pro});$('pro').setAttribute('aria-pressed',pro);$('bots').setAttribute('aria-pressed',bots);$('pause').setAttribute('aria-pressed',paused)}
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{loc=b.dataset.l;ui()});
+$('pro').onclick=()=>{pro=!pro;loc=pro?'crypt':loc==='crypt'?'forest':loc;ui()};$('bots').onclick=()=>{bots=!bots;ui()};$('pause').onclick=()=>{paused=!paused;ui()};
+const ro=new ResizeObserver(size);ro.observe($('stage'));size();
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({nick:$('nick').value,msg:$('msg').value,pro,loc,bots,F:F.map(f=>[f.nick,f.cls,f.plat,f.lvl,f.xp,f.wins])}));
+function start(d){if(d?.F?.length){$('nick').value=d.nick;$('msg').value=d.msg||'';pro=d.pro;loc=d.loc;bots=d.bots;d.F.forEach(([n,c,p,l,x,w])=>{join(n,c,p,l);const f=find(n);if(f){f.xp=x;f.wins=w}})}
+ else{names.slice(0,7).forEach((n,i)=>join(n,Object.keys(C)[i%4],plats[i%3],1+i%3));F.forEach(f=>f.drop=0);say(0,'Выбери класс, и твой боец появится на сцене');duel(F[0],F[1])}
+ top();ui();requestAnimationFrame(loop)}
+hot?.ready?hot.ready(start):start(hot?.data);
+}</script>
+</body></html>
